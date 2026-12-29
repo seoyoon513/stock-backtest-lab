@@ -3,52 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자동 주식 매매 봇 로드맵</title>
+<title>맡겨도 될까? · 검증 결과와 로드맵</title>
 <style>
-:root{--paper:#f2efe7;--card:#fbf9f3;--ink:#17202a;--muted:#5d6570;--line:#cfc8b8;--navy:#173f5f;--accent:#a8432c}
+:root{--ink:#14181f;--soft:#555e6b;--line:#d5dae1;--ground:#eef1f4;--pick:#ffe45c;--up:#c9252d;--down:#1c5fc4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
-main{max-width:1120px;min-height:100vh;margin:0 auto;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:28px}
-h1{margin:0;font-size:clamp(30px,4.6vw,50px);line-height:1.25;letter-spacing:-.02em;color:var(--navy);text-wrap:balance}
-h2{margin:0 0 8px;font-size:20px;line-height:1.4}
-p{margin:0}.lead{font-size:20px;max-width:46em;margin-top:14px}
-.muted{color:var(--muted);font-size:15px}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.flow li{background:var(--navy);color:#fff;border-radius:8px;padding:14px;text-align:center;font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-.num{display:block;font-size:30px;font-weight:700;line-height:1.3;color:var(--navy);font-variant-numeric:tabular-nums}
-.num.loss{color:var(--accent)}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
-th,td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{font-size:14px;color:var(--muted)}td:first-child,td:last-child{white-space:nowrap}
-tr.now td{font-weight:700;color:var(--navy)}
-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:14px}
-a{color:var(--navy);font-weight:600;white-space:nowrap}
-@media(max-width:760px){main{padding:24px 16px;justify-content:flex-start}.flow,.cols{grid-template-columns:1fr}th,td{padding:10px 8px;font-size:15px}td:last-child{white-space:normal}footer{flex-direction:column}}
+body{margin:0;background:var(--ground);color:var(--ink);font:24px/1.45 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{max-width:1240px;min-height:100vh;margin:0 auto;padding:24px 32px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+h1{margin:0;font-size:52px;line-height:1.2;letter-spacing:-.03em}
+h2{margin:0 0 6px;font-size:28px;line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+.lead{font-size:28px;margin-top:8px}
+.panel{background:#fff;border-radius:12px;padding:20px 24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 12px 9px 0;text-align:left;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{color:var(--soft)}
+td.on{font-weight:700}
+.up{color:var(--up);font-weight:700;font-variant-numeric:tabular-nums}
+.down{color:var(--down);font-weight:700;font-variant-numeric:tabular-nums}
+mark{background:var(--pick);color:inherit;padding:0 6px}
+.then{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;color:var(--soft)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:24px}
+a{color:inherit;font-weight:700;white-space:nowrap}
+a.go{background:var(--ink);color:#fff;text-decoration:none;border-radius:8px;padding:10px 22px}
+@media(max-width:900px){main{padding:20px 16px;justify-content:flex-start}h1{font-size:38px}.two,.three{grid-template-columns:1fr}footer{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>동작 확인은 마쳤고, 이제 3개월 평가로 넘어가요</h1>
+<h1>지금 결론은 <mark>아직 맡기지 말자</mark></h1>
+<p class="lead">실제 돈을 한 푼도 쓰지 않고 알아냈어요.</p>
 </header>
-<table>
-<thead><tr><th>날짜</th><th>한 일과 할 일</th><th>상태</th></tr></thead>
-<tbody>
-<tr><td>12월 22일</td><td>계획 정리, 증권사 시세 조회 설정</td><td>완료</td></tr>
-<tr><td>12월 23일</td><td>공개 일봉으로 첫 매매 판단과 규칙 확인</td><td>완료</td></tr>
-<tr><td>12월 24일</td><td>실제 시세 데이터 연동, 데이트레이딩 규칙으로 전환</td><td>완료</td></tr>
-<tr class="now"><td>12월 28일</td><td>10종목 하루 전체 실행, 과거 60거래일 검증</td><td>완료</td></tr>
-<tr><td>12월 29일</td><td>발표와 질의응답</td><td>예정</td></tr>
-</tbody>
-</table>
-<section class="cols">
-<div class="card"><h2>3개월 평가</h2><p>12월 29일부터 시작할 계획이에요. 최소 50회 거래가 쌓이기 전에는 성과를 결론 내리지 않아요.</p></div>
-<div class="card"><h2>AI 모델 연결</h2><p>매수할지 보류할지 AI가 판단하게 하고, 규칙만 쓴 결과와 같은 기간·같은 비용으로 비교해요.</p></div>
-<div class="card"><h2>데이터와 비용 점검</h2><p>1분봉이 빠지는 경우를 더 확인하고, 실제 수수료와 세율이 맞는지 점검해요.</p></div>
+<section class="two">
+<div class="panel"><h2>AI가 추천한 규칙도 확인했어요</h2>
+<table><thead><tr><th scope="col">수익률</th><th scope="col">60일 전체</th><th scope="col">AI가 못 본 뒤 20일</th></tr></thead><tbody>
+<tr><th scope="row">기본 규칙</th><td class="down">-6.10%</td><td class="down">-1.48%</td></tr>
+<tr><th scope="row">AI 추천 규칙</th><td class="down">-2.57%</td><td class="down">-1.15%</td></tr>
+<tr><th scope="row">그냥 보유</th><td class="down">-5.37%</td><td class="up">+3.37%</td></tr>
+</tbody></table></div>
+<div class="panel"><h2>이익이 난 규칙은 300개 중 0개</h2><p>앱에서 고를 수 있는 규칙을 모두 60일씩 돌려 봤어요. AI 추천은 덜 잃었지만 벌지는 못했어요.</p><p class="then">앱 계산은 원래 엔진과 20,740번 비교해 모두 같았어요.</p></div>
 </section>
-<footer><p class="muted">2026-12-28 기준. 모든 매매는 가상 시뮬레이션이에요.</p><a href="intro.html">소개로 돌아가기</a></footer>
+<section class="three">
+<div class="panel"><h2>일주일 뒤</h2><p>퀴즈 기록에서 가장 많이 틀린 용어의 카드를 고쳐요.</p><p class="then">처음 보는 사람도 이유를 설명할 수 있어요.</p></div>
+<div class="panel"><h2>한 달 뒤</h2><p>살지 말지도 AI가 판단하게 해서 규칙 봇과 비교해요.</p><p class="then">AI에게 맡기면 나은지 숫자로 알 수 있어요.</p></div>
+<div class="panel"><h2>세 달 뒤</h2><p>새 자료로 50번 이상 모의매매한 결과를 평가해요.</p><p class="then">맡길지 말지 근거를 갖고 정해요.</p></div>
+</section>
 </main>
 </body>
 </html>

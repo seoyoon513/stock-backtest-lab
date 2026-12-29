@@ -3,45 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자동 주식 매매 봇 소개</title>
+<title>맡겨도 될까? · 과제 소개</title>
 <style>
-:root{--paper:#f2efe7;--card:#fbf9f3;--ink:#17202a;--muted:#5d6570;--line:#cfc8b8;--navy:#173f5f;--accent:#a8432c}
+:root{--ink:#14181f;--soft:#555e6b;--line:#d5dae1;--ground:#eef1f4;--pick:#ffe45c;--up:#c9252d;--down:#1c5fc4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
-main{max-width:1120px;min-height:100vh;margin:0 auto;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:28px}
-h1{margin:0;font-size:clamp(30px,4.6vw,50px);line-height:1.25;letter-spacing:-.02em;color:var(--navy);text-wrap:balance}
-h2{margin:0 0 8px;font-size:20px;line-height:1.4}
-p{margin:0}.lead{font-size:20px;max-width:46em;margin-top:14px}
-.muted{color:var(--muted);font-size:15px}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.flow li{background:var(--navy);color:#fff;border-radius:8px;padding:14px;text-align:center;font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-.num{display:block;font-size:30px;font-weight:700;line-height:1.3;color:var(--navy);font-variant-numeric:tabular-nums}
-.num.loss{color:var(--accent)}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
-th,td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-th{font-size:14px;color:var(--muted)}td:first-child,td:last-child{white-space:nowrap}
-tr.now td{font-weight:700;color:var(--navy)}
-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:14px}
-a{color:var(--navy);font-weight:600;white-space:nowrap}
-@media(max-width:760px){main{padding:24px 16px;justify-content:flex-start}.flow,.cols{grid-template-columns:1fr}th,td{padding:10px 8px;font-size:15px}td:last-child{white-space:normal}footer{flex-direction:column}}
+body{margin:0;background:var(--ground);color:var(--ink);font:24px/1.45 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{max-width:1240px;min-height:100vh;margin:0 auto;padding:24px 32px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+h1{margin:0;font-size:52px;line-height:1.2;letter-spacing:-.03em}
+h2{margin:0 0 6px;font-size:28px;line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+.lead{font-size:28px;margin-top:8px}
+.panel{background:#fff;border-radius:12px;padding:20px 24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 12px 9px 0;text-align:left;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{color:var(--soft)}
+td.on{font-weight:700}
+.down{color:var(--down);font-weight:700;font-variant-numeric:tabular-nums}
+mark{background:var(--pick);color:inherit;padding:0 6px}
+.then{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;color:var(--soft)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:24px}
+a{color:inherit;font-weight:700;white-space:nowrap}
+a.go{background:var(--ink);color:#fff;text-decoration:none;border-radius:8px;padding:10px 22px}
+@media(max-width:900px){main{padding:20px 16px;justify-content:flex-start}h1{font-size:38px}.two,.three{grid-template-columns:1fr}footer{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>실제 돈 없이, 자동 매매의 판단을 검증할 수 있을까?</h1>
-<p class="lead">자동 주식 매매 봇은 매매 신호와 그 이유를 쉬운 말로 설명하고 검증해 보는 프로젝트예요. 실제 주문과 실제 자금은 쓰지 않아요.</p>
+<h1>맡겨도 될까?</h1>
+<p class="lead">자동매매 봇을 <mark>이해하고 나서</mark> 맡길지 정하게 돕는 앱</p>
 </header>
-<ol class="flow"><li>1분·5분봉 데이터</li><li>신호 계산</li><li>한도·손절 규칙</li><li>가상 체결</li><li>기록과 비교</li></ol>
-<section class="cols">
-<div class="card"><h2>12월 28일 하루 실행</h2><span class="num loss">-0.25%</span><p>10종목, 가상 1억원으로 매수 6회·매도 6회. 손익은 -254,764원이에요.</p></div>
-<div class="card"><h2>과거 60거래일 검증</h2><span class="num loss">-6.10%</span><p>비용을 포함한 결과예요. 조건 없이 샀을 때는 -15.56%였어요.</p></div>
-<div class="card"><h2>규칙·엔진 테스트</h2><span class="num">25개 통과</span><p>손절, 매수 한도, 15:10 전량 청산 같은 규칙을 코드로 강제해요.</p></div>
+<section class="two">
+<div class="panel"><h2>누가 쓰나요</h2><p>주식을 잘 모르지만 자동매매가 궁금한 사람. 바로 저예요.</p></div>
+<div class="panel"><h2>무엇이 불편한가요</h2><p>봇이 왜 사고팔았는지 몰라서, 돈을 맡겨도 되는지 판단할 수 없어요.</p></div>
 </section>
-<p><strong>지금까지 알게 된 것:</strong> 매수 조건은 거래를 줄여 비용을 아꼈지만, 수익을 내지는 못했어요. 비용을 빼기 전 수익률도 +0.09%로 본전에 가까웠어요.</p>
-<footer><p class="muted">2026-12-28 기준 가상 시뮬레이션. 현재는 규칙 기반 엔진이며 AI 모델은 아직 연결하지 않았어요.</p><a href="roadmap.html">로드맵 보기</a></footer>
+<section class="panel">
+<table>
+<thead><tr><th scope="col">바뀌는 것</th><th scope="col">앱이 없을 때</th><th scope="col">앱이 있을 때</th></tr></thead>
+<tbody>
+<tr><th scope="row">확인하는 데 거는 돈</th><td>실제 투자금</td><td class="on">0원 (가상 1억원)</td></tr>
+<tr><th scope="row">사고판 이유</th><td>결과만 보임</td><td class="on">사고팔 때마다 쉬운 말로</td></tr>
+<tr><th scope="row">어떤 규칙이 나은지</th><td>돈을 넣고 겪어 봐야 앎</td><td class="on">AI가 추천하고 60일로 확인</td></tr>
+<tr><th scope="row">내가 이해했는지</th><td>알 방법이 없음</td><td class="on">AI 퀴즈 3문제</td></tr>
+</tbody>
+</table>
+</section>
+<footer><p>AI는 규칙을 추천하고 퀴즈를 내요. 사고파는 판단은 규칙 봇이 해요.</p><a class="go" href="../app/index.html">앱 실행하기</a></footer>
 </main>
 </body>
 </html>
