@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맡겨도 될까? · 과제 소개</title>
+<style>
+  :root {
+    --ink: #14181f;
+    --soft: #4b5563;
+    --line: #d5dae1;
+    --ground: #eef1f4;
+    --card: #ffffff;
+    --paper-2: #e9ecef;
+    --pick: #ffe45c;
+    --navy: #173f5f;
+    --down: #1c5fc4;
+    --red: #a8432c;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 24px/1.4 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    word-break: keep-all;
+  }
+  main {
+    width: min(1280px, 100%);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 22px 32px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  header .eyebrow {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--red);
+  }
+  h1 {
+    margin: 0;
+    font-size: 54px;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  .lead {
+    margin: 8px 0 0;
+    max-width: 980px;
+    font-size: 26px;
+    line-height: 1.4;
+    color: #2b323c;
+  }
+  .lead strong { color: var(--navy); }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.55fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  .left-col { display: grid; gap: 14px; align-content: start; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  .panel h2 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .panel p { margin: 0; font-size: 24px; line-height: 1.4; }
+  .panel p + p { margin-top: 8px; }
+  .panel .small { color: var(--soft); }
+  .panel .who-name {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .pain { border-top: 4px solid var(--red); }
+  .pain-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 10px;
+  }
+  .pain-head h2 { margin: 0; }
+  .mark {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .numbers {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 20px 16px;
+  }
+  .numbers h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .criteria { margin: 0; padding: 0; list-style: none; }
+  .criteria li { padding: 20px 0; border-top: 1px solid var(--line); }
+  .criteria strong, .criteria span { display: block; line-height: 1.32; }
+  .criteria strong { margin-bottom: 8px; font-size: 28px; color: var(--navy); font-weight: 800; }
+  .criteria span { color: var(--soft); }
+  @media (max-width: 900px) {
+    main { padding: 20px 18px 16px; }
+    .main-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <p class="eyebrow">과제 소개 · 2026-12-29</p>
+    <h1>맡겨도 될까?</h1>
+    <p class="lead">주식 자동매매 봇을 <strong>이해하고 나서</strong> 맡길지 정하게 돕는 앱이에요.</p>
+  </header>
+
+  <div class="main-grid">
+
+    <div class="left-col">
+      <section class="panel" aria-labelledby="who-title">
+        <h2 id="who-title">누가 쓰나요</h2>
+        <p class="who-name">자동매매에 관심은 있지만 주식은 잘 모르는 사람</p>
+        <p>AI 판단을 이해하고 나서 돈을 맡기고 싶어 해요.</p>
+      </section>
+
+      <section class="panel pain" aria-labelledby="pain-title">
+        <div class="pain-head">
+          <span class="mark" aria-hidden="true">!</span>
+          <h2 id="pain-title">지금 불편한 점</h2>
+        </div>
+        <p>자동매매를 맡겼지만, 주식을 몰라서 AI 판단을 이해할 수 없어요.</p>
+        <p class="small">그래서 계속 맡겨도 되는지도 판단하기 어려워요.</p>
+      </section>
+    </div>
+
+    <section class="numbers" aria-labelledby="criteria-title">
+      <h2 id="criteria-title">이렇게 되면 성공이에요</h2>
+      <ul class="criteria">
+        <li>
+          <strong>모의 매매와 퀴즈로 주식 용어를 자연스럽게 익힐 수 있어요</strong>
+          <span>처음에는 퀴즈 세 문제를 모두 틀렸어요. 세 문제를 다 맞히는 게 목표예요.</span>
+        </li>
+        <li>
+          <strong>그냥 들고 있을 때보다 크게 뒤지지 않아요</strong>
+          <span>지금은 그냥 들고 있으면 3.37% 벌 때, AI가 고친 규칙은 0.96% 잃었어요.</span>
+        </li>
+        <li>
+          <strong>맡겨도 되는지 근거를 들어 판단할 수 있어요</strong>
+          <span>지금 결론은 ‘아직 맡기지 말자’예요. 근거에 한계까지 함께 말하는 게 목표예요.</span>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+
+</main>
+</body>
+</html>

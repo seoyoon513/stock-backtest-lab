@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동 주식 매매 봇 · 계획 현황판</title>
+<style>
+  :root {
+    --paper: #f2efe7;
+    --paper-2: #e9e4d8;
+    --card: #fbf9f3;
+    --ink: #17202a;
+    --muted: #5d6570;
+    --line: #cfc8b8;
+    --navy: #173f5f;
+    --navy-2: #24567a;
+    --accent: #a8432c;
+    --unknown-bg: #f3e3c8;
+    --unknown-line: #d8b98a;
+    --unknown-ink: #6b4a1f;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px 56px; }
+
+  .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .masthead strong { color: var(--ink); font-weight: 700; }
+
+  .hero { padding: 44px 0 34px; max-width: 900px; }
+  .eyebrow {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(34px, 4.4vw, 62px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+  }
+  .lead {
+    margin: 20px 0 0;
+    max-width: 64ch;
+    font-size: clamp(16px, 1.45vw, 19px);
+    line-height: 1.65;
+    color: #333b44;
+  }
+  .hero-meta {
+    margin: 22px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .hero-meta strong { color: var(--ink); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    margin: 0 0 26px;
+  }
+  .tab-nav { min-width: 0; }
+  .tab-list { display: grid; gap: 8px; }
+  .tab {
+    appearance: none;
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14.5px;
+    line-height: 1.6;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .tab:hover { background: #f6f2e8; }
+  .tab[aria-selected="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #f4f1e8;
+  }
+  .tab-num {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .tab[aria-selected="true"] .tab-num { color: #d7dee4; }
+  .tab-label { min-width: 0; }
+  .tab:focus-visible, .panel:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .panels { min-width: 0; }
+  .panel {
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 28px 30px 30px;
+  }
+
+  .section-note {
+    margin: 0 0 20px;
+    max-width: 78ch;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .section-note strong { color: var(--ink); }
+
+  .task-line {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+  }
+  .task-sub {
+    margin: 0 0 22px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .meta-item {
+    padding: 14px 16px;
+    background: #f6f2e8;
+    border-left: 3px solid var(--navy);
+  }
+  .meta-label {
+    display: block;
+    margin: 0 0 5px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .meta-value {
+    display: block;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .signal-line {
+    margin-top: 14px;
+    padding: 16px 18px;
+    background: var(--navy);
+    color: #f4f1e8;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .signal-line strong { color: #ffffff; }
+
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14.5px; }
+  caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    word-break: keep-all;
+  }
+  thead th {
+    background: var(--paper-2);
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody th {
+    width: 19%;
+    font-weight: 500;
+    background: rgba(233, 228, 216, 0.55);
+  }
+  tbody tr:nth-child(even) td { background: #faf8f2; }
+  tbody tr:nth-child(even) th { background: rgba(226, 220, 204, 0.6); }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .status {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .status.done { background: var(--navy); border-color: var(--navy); color: #f4f1e8; }
+  .status.scheduled { background: #ece8dc; border-color: #c9c1b0; color: #4b4f56; }
+  .status.active { background: #e2ebf1; border-color: #b9cdd8; color: #1f4f66; }
+  .status.unknown { background: var(--unknown-bg); border-color: var(--unknown-line); color: var(--unknown-ink); }
+
+  .note {
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .note strong { color: var(--ink); }
+
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 22px;
+  }
+  .block h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .block p {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .block ul { margin: 0; padding-left: 18px; }
+  .block li { margin: 7px 0; font-size: 14.5px; line-height: 1.6; }
+
+  .help-list { list-style: none; margin: 0; padding: 0; }
+  .help-list li {
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+  }
+  .help-list li:first-child { border-top: 0; padding-top: 0; }
+  .help-name {
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .help-day {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    background: var(--paper-2);
+    border: 1px solid #d4cdbc;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+    vertical-align: 2px;
+  }
+  .help-role {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333b44;
+  }
+
+  .links { list-style: none; margin: 0; padding: 0; }
+  .links li { margin: 0 0 10px; }
+  .links a {
+    display: block;
+    padding: 15px 18px;
+    background: #f6f2e8;
+    border: 1px solid #d4cdbc;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .links a:hover { background: #efeade; }
+  .link-file {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .link-desc {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .footer p { margin: 0; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 16px; }
+    .tab-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .tab { flex: 0 0 auto; width: auto; white-space: nowrap; }
+    .panel { padding: 22px 18px 24px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px 40px; }
+    .masthead { flex-direction: column; gap: 6px; }
+    .hero { padding: 34px 0 28px; }
+    .meta-grid { grid-template-columns: 1fr; }
+    .footer { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <span><strong>자동 주식 매매 봇 계획 현황판</strong> · 2026.12.29</span>
+    <span>이서윤 · Android 앱 개발자 1.5년차</span>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">계획 현황판</p>
+    <h1 id="page-title">맡겨도 될까?<br>봇을 이해하고 정하기</h1>
+    <p class="lead">주식 자동매매 봇을 이해하고 나서 맡길지 정하게 돕는 앱이에요. 사고파는 건 규칙 봇이 하고, AI는 왜 잃었는지 짚고 용어를 가르쳐요. 과거 60거래일로 확인한 지금 결론은 <strong>‘아직 맡기지 말자’</strong>예요.</p>
+    <p class="hero-meta"><strong>범위:</strong> 실제 주문·실제 자금 없이, 한국 주식 10종목, 웹(모바일에서 보기 편한 UI)으로 진행해요.</p>
+  </section>
+
+  <div class="layout">
+    <nav class="tab-nav" aria-label="현황판 항목">
+      <div class="tab-list" role="tablist" aria-label="현황판 항목">
+        <button class="tab" type="button" role="tab" id="tab-task" aria-controls="panel-task" aria-selected="true" tabindex="0">
+          <span class="tab-num">1.</span>
+          <span class="tab-label">과제 한 줄</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-progress" aria-controls="panel-progress" aria-selected="false" tabindex="-1">
+          <span class="tab-num">2.</span>
+          <span class="tab-label">지금과 목표</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" aria-selected="false" tabindex="-1">
+          <span class="tab-num">3.</span>
+          <span class="tab-label">로드맵</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-blockers" aria-controls="panel-blockers" aria-selected="false" tabindex="-1">
+          <span class="tab-num">4.</span>
+          <span class="tab-label">막힌 것과 도움이 필요한 것</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-links" aria-controls="panel-links" aria-selected="false" tabindex="-1">
+          <span class="tab-num">5.</span>
+          <span class="tab-label">결과물 링크</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false" tabindex="-1">
+          <span class="tab-num">6.</span>
+          <span class="tab-label">매매 규칙</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="panels">
+      <section class="panel" id="panel-task" role="tabpanel" aria-labelledby="tab-task" tabindex="0">
+        <p class="task-line">자동 주식 매매 봇</p>
+        <p class="task-sub">자동매매에 관심은 있지만 주식은 잘 모르는 사람이, 봇을 이해하고 나서 맡길지 정하게 돕는 게 목표예요.</p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">담당자</span>
+            <span class="meta-value">이서윤 · Android 앱 개발자(경력 1.5년차)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">사용자</span>
+            <span class="meta-value">자동매매에 관심은 있지만 주식은 잘 모르는 사람이에요.</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">입력</span>
+            <span class="meta-value">토스 1분봉, 매매 규칙 13개, 바라는 점이에요. 가상 자금은 종목당 1,000만원(합계 1억원)이에요.</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">출력</span>
+            <span class="meta-value">60일 테스트, 하루 돌려보기, 오늘 모의매매, 리포트, AI 코치, 퀴즈, 용어 카드예요.</span>
+          </div>
+        </div>
+
+        <p class="signal-line"><strong>검증 방식:</strong> 과거 60거래일을 앞 40일(규칙 고르기)과 뒤 20일(확인)로 나눠 ‘그냥 보유’와 비교해요. 실제 주문·실제 자금은 0원이에요.</p>
+      </section>
+
+      <section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden>
+        <p class="section-note">이번 계획에서 어디까지 왔는지 표로 적었어요. 아직 시작하지 않은 단계는 ‘아직’이에요.</p>
+
+        <div class="table-scroll">
+          <table>
+            <caption>단계별로 지금 값, 목표 값, 재는 방법, 상태예요.</caption>
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">지금 값</th>
+                <th scope="col">목표 값</th>
+                <th scope="col">재는 방법</th>
+                <th scope="col">상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">60일 검증</th>
+                <td>9/28~12/23, 10종목: 기본 규칙 -6.10%(459번 거래), AI가 한 번 고친 규칙 -3.33%</td>
+                <td>안 본 기간에서 비용을 빼고도 기본 규칙보다 나아요</td>
+                <td>앞 40일로 고르고 뒤 20일로 확인해요</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">‘그냥 보유’ 비교</th>
+                <td>뒤 20일: AI 규칙 -0.96%, 새로 사서 보유 +3.37%</td>
+                <td>그냥 들고 있을 때보다 크게 뒤지지 않아요</td>
+                <td>같은 기간·같은 비용으로 수익률을 비교해요</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">테스트</th>
+                <td>전체 48개 통과(12/29 실행)</td>
+                <td>계산과 규칙이 기대한 대로 나와요</td>
+                <td>tests 폴더 전체를 실행해요</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">10종목 하루 실행</th>
+                <td>12/28: -254,764원(-0.25%), 매수 6·매도 6</td>
+                <td>하루 전체를 오류 없이 실행해 기록해요</td>
+                <td>output/live_2026-12-28.json을 확인해요</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">오늘 모의매매</th>
+                <td>12/29 13:15 기준 -32,994원, 매수 7·매도 4(장중 값)</td>
+                <td>장 마감까지 실행해 기록해요</td>
+                <td>output/live_2026-12-29.json을 확인해요</td>
+                <td><span class="status active">진행 중</span></td>
+              </tr>
+              <tr>
+                <th scope="row">앱 화면</th>
+                <td>app/, app2/ 두 가지 화면</td>
+                <td>고르고 결과를 읽을 수 있어요</td>
+                <td>localhost 서버로 열어 확인해요</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">퀴즈로 배우기</th>
+                <td>처음 0/3, 이후 점수는 아직</td>
+                <td>세 문제를 다 맞혀요</td>
+                <td>퀴즈 기록을 비교해요</td>
+                <td><span class="status unknown">아직</span></td>
+              </tr>
+              <tr>
+                <th scope="row">3개월 평가</th>
+                <td><span class="status unknown">아직</span></td>
+                <td>새 자료로 3개월 동안 평가해요</td>
+                <td>첫 정상 실행 다음 거래일 시가부터 기록해요</td>
+                <td><span class="status unknown">아직</span></td>
+              </tr>
+              <tr>
+                <th scope="row">최종 결론</th>
+                <td>과거 자료 기준 ‘아직 맡기지 말자’</td>
+                <td>근거와 한계를 함께 말해요</td>
+                <td>결론과 근거를 확인해요</td>
+                <td><span class="status active">잠정</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note"><strong>참고:</strong> 60일 결과는 과거 자료로 한 확인이라 최종 평가가 아니에요. 장중 값은 성과 평가에 쓰지 않아요.</p>
+      </section>
+
+      <section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" tabindex="0" hidden>
+        <p class="section-note">지금까지의 일정과 앞으로 세 걸음이에요.</p>
+
+        <div class="table-scroll">
+          <table>
+            <caption>Day 2~6의 목표와 확인할 것, 상태예요.</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">Day</th>
+                <th scope="col">목표</th>
+                <th scope="col">확인할 것</th>
+                <th scope="col">상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="num">Day 2</th>
+                <td>규칙을 draft.md에 넣고, 토스 API 키 발급·설정</td>
+                <td>매매 규칙 v1을 draft.md에 반영했고, 토스 Open API 키를 .env에 설정해 1d 245봉을 조회했어요.</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="num">Day 3</th>
+                <td>공개 데이터 계산과 첫 판단</td>
+                <td>계산 방식과 첫 판단을 공개 일봉으로 확인했고(12/18 → 12/21, 12/22 → 12/23), ‘팔기’ 신호와 실행 기록까지 마쳤어요.</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="num">Day 4</th>
+                <td>토스 연동과 전략 전환·첫 가상 체결</td>
+                <td>12/24에 토스 Open API 키·고정 IP로 1d 245봉과 현재가를 받고 12/22 판단 → 12/23 실행을 확인했어요. 같은 날 1분/5분봉, 장중 판단, 15:10 청산, 손절/익절, 일일 손실 잠금, 30분 재진입 금지, 850만원 20%·750만원 정지로 v2.2로 바꿨고, 룰 테스트 10/10을 통과했어요. 장 마감 후 첫 가상 체결을 실행했어요.</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="num">Day 5</th>
+                <td>10종목 실행과 웹·GitHub·발표 준비</td>
+                <td>12/28에 10종목 실행을 마쳤어요. 발표를 준비했고 GitHub에 코드를 올렸어요(토스 시세 데이터는 제외).</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="num">Day 6</th>
+                <td>발표</td>
+                <td>12/29에 발표를 마쳤어요.</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-scroll" style="margin-top:22px">
+          <table>
+            <caption>앞으로 세 걸음이에요.</caption>
+            <thead>
+              <tr><th scope="col">시점</th><th scope="col">할 일</th><th scope="col">통과 기준</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">일주일 뒤</th><td>백테스트 기간을 늘리고 팩터 후보(코스피 흐름·변동성·수급)를 정해요</td><td>상승장·하락장·횡보장이 모두 들어 있어요</td></tr>
+              <tr><th scope="row">한 달 뒤</th><td>팩터를 하나씩 더해 고도화 모델을 만들어요</td><td>안 본 기간에서 비용을 빼고도 기본 규칙보다 나아요</td></tr>
+              <tr><th scope="row">세 달 뒤</th><td>모델을 고정하고 시나리오별로 비교해요</td><td>하락장에서 덜 잃고, 상승장에서 크게 뒤지지 않아요</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-blockers" role="tabpanel" aria-labelledby="tab-blockers" tabindex="0" hidden>
+        <p class="section-note">지금 걸리는 일과, 누구에게 무엇을 부탁하면 좋을지 적었어요.</p>
+
+        <div class="duo">
+          <div class="block">
+            <h3>막힌 것</h3>
+            <ul>
+              <li>AI 매수/보류 판단: <span class="status unknown">아직</span> — 지금 AI는 코치 역할만 해요.</li>
+              <li>과거 60거래일, 한 시장 국면의 결과라 최종 평가는 아니에요.</li>
+              <li>app2의 퀴즈·설명은 AI가 아니라 기본 답을 써요.</li>
+              <li>다른 사람이 써 본 자료: <span class="status unknown">아직</span></li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <h3>도움이 필요한 것</h3>
+            <ul class="help-list">
+              <li>
+                <span class="help-name">계획 담당<span class="help-day">Day 2, Day 3</span></span>
+                <span class="help-role">사용자·목적·입력·출력·제약 조건·성공 기준·제외 범위를 질문으로 정해요. 질문은 한 번에 하나씩 하고 추천 답을 붙여요.</span>
+              </li>
+              <li>
+                <span class="help-name">개발 담당<span class="help-day">Day 3</span></span>
+                <span class="help-role">시킨 작업 하나만 만들고 앞선 작업은 그대로 둬요.</span>
+              </li>
+              <li>
+                <span class="help-name">리뷰 담당<span class="help-day">Day 2, Day 3</span></span>
+                <span class="help-role">결과를 보고 반론과 고칠 점을 3개까지 내요. 직접 고치지는 않아요.</span>
+              </li>
+              <li>
+                <span class="help-name">평가 담당<span class="help-day">Day 3, Day 4</span></span>
+                <span class="help-role">진행마다 맞음과 불일치를 표로 내고, 고치지 않아요.</span>
+              </li>
+              <li>
+                <span class="help-name">학습 담당<span class="help-day">매일</span></span>
+                <span class="help-role">작업 산출물에서 주식 용어를 뽑아 개념 카드와 퀴즈를 만들고 복습을 관리해요. 매매 추천은 하지 않아요.</span>
+              </li>
+              <li>
+                <span class="help-name">문서 담당<span class="help-day">Day 2~5</span></span>
+                <span class="help-role">정해진 항목만 채우고 없는 내용은 ‘아직’으로 둬요.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" tabindex="0" hidden>
+        <p class="section-note">이 폴더에 실제로 있는 파일만 링크했어요. index.html은 이 현황판이에요.</p>
+
+        <ul class="links">
+          <li>
+            <a href="app/index.html">
+              <span class="link-file">app/index.html</span>
+              <span class="link-desc">가상 매매 학습 화면이에요. AI 코치를 쓰려면 live_server.py를 켜요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="app2/README.md">
+              <span class="link-file">app2/README.md</span>
+              <span class="link-desc">시연용 앱의 실행 방법과 한계예요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="talk/intro.html">
+              <span class="link-file">talk/intro.html</span>
+              <span class="link-desc">발표 과제 소개 화면이에요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="talk/roadmap.html">
+              <span class="link-file">talk/roadmap.html</span>
+              <span class="link-desc">발표 로드맵 화면이에요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="talk/script.md">
+              <span class="link-file">talk/script.md</span>
+              <span class="link-desc">5분 발표 대본이에요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="app-feature-spec.md">
+              <span class="link-file">app-feature-spec.md</span>
+              <span class="link-desc">app/의 기능 명세예요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="report-60d-conditions.md">
+              <span class="link-file">report-60d-conditions.md</span>
+              <span class="link-desc">60거래일 조건 검증 보고서예요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="output/live_2026-12-28.json">
+              <span class="link-file">output/live_2026-12-28.json</span>
+              <span class="link-desc">12/28 10종목 실행 결과예요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="draft.md">
+              <span class="link-file">draft.md</span>
+              <span class="link-desc">계획 문서예요. 목적과 검증 순서, 제약조건, 성공 기준, 제외 범위와 매매 규칙 v1을 담았어요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="topic.html">
+              <span class="link-file">topic.html</span>
+              <span class="link-desc">계획 정리예요. 사용자·목적·입력·출력·제약조건·성공 기준·제외 범위와 매매 규칙 v1을 담았어요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="agents-plan.md">
+              <span class="link-file">agents-plan.md</span>
+              <span class="link-desc">에이전트 계획표예요. 각 담당의 역할과 날짜를 적었어요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="agents-memo.txt">
+              <span class="link-file">agents-memo.txt</span>
+              <span class="link-desc">작업 메모예요. 담당자와 지금 하는 방법을 적었어요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="TOSS_SETUP.md">
+              <span class="link-file">TOSS_SETUP.md</span>
+              <span class="link-desc">토스 Open API 키 설정, CSV 저장, 신호 확인 방법이에요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="V2_2_RULES.md">
+              <span class="link-file">V2_2_RULES.md</span>
+              <span class="link-desc">데이트레이딩 규칙 v2.2와 테스트 10개, 남은 한계예요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="daytrading/engine.py">
+              <span class="link-file">daytrading/engine.py</span>
+              <span class="link-desc">1분/5분봉, VWAP, 진입·청산, 리스크 규칙을 시뮬레이션하는 엔진이에요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="tests/test_rule_cases.py">
+              <span class="link-file">tests/test_rule_cases.py</span>
+              <span class="link-desc">룰 테스트 10개와 기대 값이 있는 테스트 파일이에요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="data/toss_035420.1d.csv">
+              <span class="link-file">data/toss_035420.1d.csv</span>
+              <span class="link-desc">토스증권 일봉 245행이에요(2025-12-24~2026-12-24).</span>
+            </a>
+          </li>
+          <li>
+            <a href="output/toss_live_check.json">
+              <span class="link-file">output/toss_live_check.json</span>
+              <span class="link-desc">토스 실데이터 12/22 판단 → 12/23 실행 확인 결과예요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="work/2-result-005930.json">
+              <span class="link-file">work/2-result-005930.json</span>
+              <span class="link-desc">삼성전자(005930) 12/23 장까지 실행 기록이에요. 마지막 판단·체결·‘그냥 보유’ 비교가 들어 있어요.</span>
+            </a>
+          </li>
+          <li>
+            <a href="data/005930.KS.csv">
+              <span class="link-file">data/005930.KS.csv</span>
+              <span class="link-desc">삼성전자 공개 일봉 245행이에요(2025-12-23~2026-12-23).</span>
+            </a>
+          </li>
+          <li>
+            <a href="work/engine_005930.py">
+              <span class="link-file">work/engine_005930.py</span>
+              <span class="link-desc">작업 2 로직을 삼성전자 데이터로 돌리는 실행 파일이에요.</span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="note"><strong>참고:</strong> 이 폴더에 실제로 있는 파일만 링크했어요.</p>
+      </section>
+
+      <section class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden>
+        <p class="section-note">데이트레이딩 규칙 v2.2예요. 1분/5분봉과 VWAP, 장중 판단·체결, 15:10 청산, 손절 -1%·익절 +1.5%, 일일 손실 잠금, 30분 재진입 금지, 850만원 20%·750만원 정지를 담고 있어요. 기존 v1(일봉·다음 거래일 시가)은 이번 전환으로 대체됐어요.</p>
+
+        <div class="table-scroll">
+          <table>
+            <caption>데이트레이딩 규칙 v2.2의 핵심 항목이에요.</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">규칙</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">종목</th><td>삼성전자·SK하이닉스·NAVER 등 10종목</td></tr>
+              <tr><th scope="row">가상 자금</th><td>종목별 1,000만원, 합계 1억원</td></tr>
+              <tr><th scope="row">실행</th><td>5분마다 10:45~14:55 판단, 조건 확인 후 다음 1분봉 시가 체결, 15:10 전량 청산</td></tr>
+              <tr><th scope="row">비용</th><td>수수료 0.015%(매수·매도 각각), 매도 세금 0.20%, 체결 밀림 0.065% 각각</td></tr>
+              <tr><th scope="row">포지션</th><td>자산의 40% 이하, 자산 850만원 이하면 20% 이하, 현금 10% 이상 유지</td></tr>
+              <tr><th scope="row">손절·익절</th><td>실제 체결가 기준 -1%/+1.5%, 같은 1분봉에서 겹치면 손절, 다음 1분봉 시가 체결</td></tr>
+              <tr><th scope="row">일일 손실</th><td>09:00 자산 대비 -1%면 그날 신규 매수 잠금(보유 포지션은 청산 규칙 유지)</td></tr>
+              <tr><th scope="row">진입 한도</th><td>하루 3회(체결 기준), 손절 후 30분 재진입 금지</td></tr>
+              <tr><th scope="row">정지</th><td>자산 750만원 이하면 전량 매도 후 봇 정지</td></tr>
+              <tr><th scope="row">데이터</th><td>1분봉 누락 시 당일 신규 매수 중단, 보유 중이면 복구 후 첫 가격 청산(‘지연 청산’), 15:10까지 미복구면 ‘미청산’</td></tr>
+              <tr><th scope="row">VWAP</th><td>09:00부터 (고가+저가+종가)/3 × 거래량 누적, 5분봉은 현재 1개 + 이전 20개</td></tr>
+              <tr><th scope="row">AI</th><td>매매 판단은 하지 않아요. 코치로 잃은 원인을 짚고, 규칙 수정을 제안하고, 용어를 설명해요</td></tr>
+              <tr><th scope="row">비교</th><td>‘그냥 보유’, 조건 없이 사기, 비용 없음과 비교</td></tr>
+              <tr><th scope="row">평가</th><td>첫 정상 실행 후 다음 거래일 시가부터 3개월, 최소 50회 거래</td></tr>
+              <tr><th scope="row">모델·출력</th><td>AI 코치의 모델 이름과 답 요약을 리포트에 기록</td></tr>
+              <tr><th scope="row">검증</th><td>규칙 테스트 25개를 포함한 전체 48개 통과, 60거래일 백테스트</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note"><strong>참고:</strong> 실제 자금·실주문은 없고, 시세는 토스 실데이터를 쓰며 매매는 가상으로만 확인해요.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>실제 주문·실제 자금 없는 계획이에요. 시세는 토스 실데이터를 쓰고, 매매는 가상으로만 확인해요.</p>
+    <p>문서 담당: 정해진 항목만 채우고 없는 내용은 ‘아직’으로 두었어요.</p>
+  </footer>
+
+</div>
+
+<script>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+
+    function select(index, moveFocus) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+      });
+      if (moveFocus) tabs[index].focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          select((index + 1) % tabs.length, true);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          select((index - 1 + tabs.length) % tabs.length, true);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          select(0, true);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          select(tabs.length - 1, true);
+        }
+      });
+    });
+
+    select(0);
+  })();
+</script>
+</body>
+</html>

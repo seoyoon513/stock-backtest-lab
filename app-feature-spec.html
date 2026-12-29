@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="solar-report">
+<title>app/ 기능 명세</title>
+<style>
+:root { --ink: #1f2937; --muted: #667085; --line: #e4e7ec; --soft: #f6f7f9; --accent: #2f5fd0; --accent-soft: #eef3fd; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--soft); color: var(--ink); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.page { max-width: 860px; margin: 28px auto; padding: 48px 56px 56px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.report-head { padding-bottom: 18px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.report-head p { margin: 8px 0 0; color: #344054; }
+h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.3; letter-spacing: -0.01em; }
+h2 { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
+h3 { margin: 26px 0 8px; font-size: 17px; line-height: 1.45; }
+h4, h5, h6 { margin: 20px 0 6px; font-size: 15.5px; color: #344054; }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 1.4em; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--soft); font: 0.9em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { margin: 14px 0; padding: 14px 16px; border-radius: 8px; background: #111827; color: #f3f4f6; overflow-x: auto; }
+pre code { padding: 0; background: none; color: inherit; font-size: 13.5px; white-space: pre; overflow-wrap: normal; word-break: normal; }
+img { max-width: 100%; height: auto; }
+.table-wrap { margin: 14px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--soft); font-weight: 700; border-bottom: 1px solid #cfd4dc; }
+tbody tr:last-child td { border-bottom: 0; }
+table.dense { font-size: 13.5px; }
+table.dense th, table.dense td { padding: 8px 9px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+.long { min-width: 16em; }
+td:not(.nw):not(.long) { min-width: 8em; }
+.note { margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+.note p { margin: 4px 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.kpi-label { color: var(--muted); font-size: 13px; }
+.kpi-value { margin-top: 2px; font-size: 23px; font-weight: 700; line-height: 1.35; }
+.kpi-long { font-size: 18px; }
+.kpi-note { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.chart { margin: 18px 0; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.chart figcaption { margin-bottom: 8px; font-size: 14.5px; font-weight: 700; }
+.chart svg { display: block; width: 100%; height: auto; }
+.toc { margin: 16px 0; padding: 12px 18px; border-radius: 8px; background: var(--soft); }
+.toc ul { margin: 0; padding-left: 0; list-style: none; }
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page { margin: 0; padding: 26px 18px 34px; border: 0; border-radius: 0; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; margin-top: 32px; }
+}
+@page { size: A4; margin: 18mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .page { max-width: none; margin: 0; padding: 0; border: 0; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  tr, figure, .chart, .kpi, .note, pre, img { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 9.5pt; }
+  .nw { white-space: normal; }
+  .long, td:not(.nw):not(.long) { min-width: 0; }
+  pre { white-space: pre-wrap; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="report-head"><h1 id="s1">app/ 기능 명세</h1><p>2026-12-29 기준 · app/ 화면과 지원 서버/데이터 준비 범위</p><p>app/은 실제 주문·자금 없이 10종목 가상 매매를 학습하고 검증하는 단일 페이지 앱이에요. 60일 테스트, 하루 돌려보기, 오늘 모의매매, 리포트 4개 탭과 AI 코치/퀴즈/설명, 용어 카드, 리포트 5개 페이징을 제공해요. 데이터는 로컬 생성 파일이나 연습용 가상 자료를 쓰고, 라이브 시세와 AI 기능은 localhost 서버와 키가 필요해요.</p></header><section><h2 id="s2">1. 범위와 전제</h2><ul><li>범위: <code>app/</code>의 화면과 클라이언트 기능이에요. <code>live_server.py</code>, <code>upstage_ai.py</code>, <code>build_app_data.py</code>는 지원 기능으로 적었어요.</li><li>가상 매매: 종목 10개, 종목별 1,000만원, 합계 1억원이에요. 실제 주문·계좌·자금은 사용하지 않아요.</li><li>데이터: 토스증권 1분봉(09:00~15:10, 하루 371봉)을 기준으로 하고, 없으면 <code>sample.js</code>의 연습용 가상 자료를 써요.</li><li>현재 코드: 결정 폼은 없고 한 줄 결론이 남아 있어요. 리포트 복사 버튼은 없고 표당 5개씩 보여요. AI 코치/퀴즈는 서버가 켜져 있을 때 동작해요.</li><li>전제: <code>app/data.local.js</code>와 <code>app/live.local.js</code>는 로컬 생성/캐시 파일이고 <code>.gitignore</code> 대상이에요. <code>.env</code>의 키도 로컬 전용이에요.</li></ul></section><section><h2 id="s3">2. 화면과 탭</h2><div class="table-wrap"><table><thead><tr><th class="nw">탭</th><th class="nw">목적</th><th class="nw">주요 입력</th><th class="nw">결과/출력</th></tr></thead><tbody><tr><td class="nw">60일 테스트</td><td>규칙을 고르고 60일을 학습/확인 기간으로 돌려 비교</td><td>규칙 13개, AI 코치 바람</td><td>비교표/차트/종목별/분석/퀴즈/설명/한 줄 결론</td></tr><tr><td class="nw">하루 돌려보기</td><td>선택한 종목의 하루를 한 번 실행</td><td>종목, 날짜, 규칙(60일 테스트 또는 기본)</td><td>손익/비교, 차트/시간별 기록, 규칙표</td></tr><tr><td class="nw">오늘 모의매매</td><td>오늘 10종목의 실시간/저장 시세로 규칙 실행</td><td>적용된 규칙(60일 테스트에서 선택)</td><td>종목별 지표/총액/체결/규칙, 오프라인 스냅샷</td></tr><tr><td class="nw">리포트</td><td>테스트/모의매매/퀴즈 기록 요약</td><td class="nw">없음(열람)</td><td>3개 표, 요약, 5개 페이징</td></tr></tbody></table></div><ul><li>상단 탭은 키보드 화살표로도 이동할 수 있고, 주소의 <code>#탭이름</code>으로 탭을 열 수 있어요.</li><li>모든 화면은 모바일에서 한 열로 바뀌고, 표는 가로 스크롤 또는 열 축소를 사용해요.</li><li>공통 용어 카드는 <code>learn.js</code>에 있고, 글에 나온 용어를 누르면 뜻/헷갈리기 쉬운 점/오늘의 예를 보여 줘요.</li></ul></section><section><h2 id="s4">3. 60일 테스트</h2><h3 id="s5">3.1 규칙 입력</h3><ul><li>규칙 13개를 &#x27;언제 살까&#x27;(9개)와 &#x27;언제 팔까&#x27;(4개) 묶음으로 보여 줘요. 각 항목 이름은 용어 카드로 연결되고, 기본값과 다르면 셀 배경이 칠해져요.</li><li>&#x27;기본 규칙으로 되돌리기&#x27;와 &#x27;60일 테스트하기&#x27;가 있어요. 값을 바꾸면 코치와 하던 이야기는 새로 시작해요.</li><li>잘못된 값은 기본값으로 바꾸고, 시작이 끝보다 늦으면 끝을 14:55로 다시 잡아요(현재 구현).</li><li>테스트 기간은 데이터 설정에서 고정된 2026-09-28~2026-12-23, 60거래일이고, 앞 40일은 규칙 선택, 뒤 20일은 확인용이에요. 11/19는 1분봉 공백으로 제외돼요.</li><li>종목 10개에 각각 1,000만원, 합계 1억원으로 계산하고, 종목별로 다음 날 현금을 이어 가요.</li></ul><div class="table-wrap"><table><thead><tr><th class="nw">항목</th><th class="num nw">기본값</th><th class="nw">선택 범위</th><th class="nw">설명</th></tr></thead><tbody><tr><td class="nw">오늘 평균가(VWAP)</td><td class="num nw">켬</td><td class="nw">켬/안 봄</td><td>5분봉 종가가 당일 VWAP보다 높을 때</td></tr><tr><td class="nw">최근 흐름</td><td class="num nw">켬</td><td class="nw">켬/안 봄</td><td>최근 5개 5분봉 평균이 20개 평균보다 높을 때</td></tr><tr><td class="nw">거래량</td><td class="num nw">1.5배</td><td class="nw">0/1/1.5/2/3배</td><td>현재 거래량이 이전 20개 평균의 해당 배 이상</td></tr><tr><td class="nw">오전 고점 돌파</td><td class="num nw">끔</td><td class="nw">켬/안 봄</td><td>09:00~10:00 최고가보다 높을 때</td></tr><tr><td class="nw">과열 피하기(RSI)</td><td class="num nw">끔</td><td class="nw">0/60/70/80</td><td>RSI가 해당 값 이상이면 사지 않음</td></tr><tr><td class="nw">평균가와 거리</td><td class="num nw">끔</td><td class="nw">0/0.5%/1%/2%</td><td>VWAP보다 해당 비율 넘게 비싸면 사지 않음</td></tr><tr><td class="nw">사기 시작</td><td class="num nw">10:45</td><td class="nw">10:45/12:00/13:00</td><td class="nw">이 시각부터 매수 판단</td></tr><tr><td class="nw">사기 끝</td><td class="num nw">14:55</td><td class="nw">14:55/13:00/12:00</td><td class="nw">이 시각까지 매수 판단</td></tr><tr><td class="nw">하루 횟수</td><td class="num nw">3번</td><td class="nw">1/2/3번</td><td>종목당 하루 최대 매수 횟수</td></tr><tr><td class="nw">손절</td><td class="num nw">-1%</td><td class="nw">-0.5/-1/-1.5/-2/-3%</td><td class="nw">다음 1분에 전량 매도</td></tr><tr><td class="nw">익절</td><td class="num nw">+1.5%</td><td class="nw">0/1/1.5/2/3/5%</td><td class="nw">다음 1분에 전량 매도</td></tr><tr><td class="nw">추적 손절</td><td class="num nw">끔</td><td class="nw">0/0.5/1/2%</td><td>최고가에서 해당 폭 내려오면 매도</td></tr><tr><td class="nw">시간 청산</td><td class="num nw">끔</td><td class="nw">0/30/60/120분</td><td>산 지 해당 시간이 지나면 매도</td></tr></tbody></table></div><h3 id="s6">3.2 테스트와 결과</h3><ul><li><code>backtest</code>는 규칙별로 학습/확인/전체 수익률, 사고판 횟수, 종목별 손익/승률/그냥 보유 비교를 계산해요. <code>그냥 보유</code>는 첫날 40% 매수 후 보유, <code>조건 없이 사기</code>는 매수 조건을 끄고, <code>비용 안 냈다면</code>은 수수료/세금/슬리피지를 0으로 둔 결과예요.</li><li>결과 화면은 제목/손익, 규칙 설명, 비교표(이 규칙/기본 규칙/그냥 보유/조건 없이/비용 없음의 학습/확인/전체/횟수), 판정 문장, 자산 차트, 종목별 표, 사실/분석표, 퀴즈, 설명, 한 줄 결론, &#x27;오늘 모의매매에 적용하기&#x27; 순서로 구성돼요.</li><li>판정은 확인 기간의 규칙/기본/보유 비교와 &#x27;덜 잃는 규칙이지 버는 규칙은 아님&#x27; 같은 주의 문장으로 표시해요. 이 화면은 성과 판정이라기보다 규칙 비교용이에요.</li><li>거래 분석표는 판 이유, 산 시각, 거래량 구간, RSI 구간, VWAP 거리, 보유 시간, 종목별로 묶어요. AI 코치는 이 표를 읽고 피드백을 만들어요.</li><li>테스트할 때마다 리포트에 <code>60일 테스트</code> 기록으로 남겨요. 서버/로컬 저장 여부에 따라 저장 위치가 달라요.</li></ul><h3 id="s7">3.3 AI 코치</h3><ul><li>&#x27;지금 규칙 피드백 받기&#x27;를 누르면 앞 40일 분석표, 지금까지 시도한 규칙과 결과, 사용자의 바람을 <code>/api/ai/coach</code>로 보내요. 코치는 확인 기간(뒤 20일)을 보지 않아요.</li><li>코치는 잃은 원인 2개와 근거, 규칙 변경 1~2개, 가설, 틀릴 이유를 돌려줘요. 앱은 규칙이 허용된 값인지, 근거가 분석표 숫자와 맞는지 확인하고, 다음 규칙으로 다시 테스트해 앞/뒤 결과를 보여 줘요.</li><li>앞 40일 거래가 40건 미만이면 &#x27;우연일 수 있어요&#x27; 경고를 띄워요. 현재 서버는 40건 미만을 자동 차단하지 않고 앱이 경고만 해요.</li><li>코치가 제안한 규칙을 반복할 수 있고, 결과를 바꿀 때마다 피드백이 쌓여요. AI 답/모델/지연/토큰은 리포트에 요약으로 남고, 원문/지연 로그는 별도 수집이 필요해요.</li><li>서버가 꺼져 있거나 키가 없으면 오류 안내를 보여 주고, 기본 문제/기존 화면으로 폴백해요.</li></ul><h3 id="s8">3.4 퀴즈와 설명</h3><ul><li>테스트/피드백이 있으면 피드백과 용어 설명으로 AI 문제 3개를 만들고, AI가 다시 풀어 답이 분명한 문제만 남겨요. 틀리면 같은 용어의 다른 문제나 기본 문제로 다시 풀 수 있어요.</li><li>퀴즈 결과는 첫 시도/재시도 점수, 틀린 용어, 카드 열람 횟수, 설명, 결정/이유(옛 기록)로 저장돼요. 새 기록에는 결정/이유가 비어 있어요.</li><li>&#x27;내 말로 설명하기&#x27;는 용어/뜻/헷갈리기 점과 학생 설명을 <code>/api/ai/explain</code>으로 보내 이해도/피드백/더 생각할 질문을 받아요. 퀴즈를 푼 뒤라면 퀴즈 기록에 저장돼요.</li><li>AI 서버/키가 없거나 문제가 생기면 기본 카드로 만든 문제나 오류 안내를 보여 줘요.</li></ul><h3 id="s9">3.5 한 줄 결론과 적용</h3><ul><li>한 줄 결론은 확인 기간의 규칙 수익률과 &#x27;그냥 보유&#x27; 수익률, 확인 기간 거래 수를 비교해 &#x27;맡겨볼 만하다/더 확인하자/맡기지 말자&#x27; 쪽과 표본 한계를 한 줄로 제안해요. 거래가 없거나 10건 미만이면 판단을 미루라고 해요.</li><li>&#x27;오늘 모의매매에 적용하기&#x27;는 고른 규칙을 라이브 탭에 적용하고 화면을 옮겨요. 규칙은 브라우저 로컬에도 저장되어 새로고침해도 유지돼요.</li><li>현재 코드에는 결정 폼 대신 이 한 줄 결론이 남아 있어요. 빼달라는 요청은 아직 반영되지 않았어요.</li></ul></section><section><h2 id="s10">4. 하루 돌려보기</h2><ul><li>종목, 날짜, 규칙(60일 테스트에서 고른 규칙 또는 기본)을 골라 하루를 실행해요. 데이터가 있으면 마지막 봉까지, 없으면 있는 봉까지 실행해요.</li><li>결과는 규칙 결과, 조건 없이 산 경우, 그냥 보유와 비교하고, 판정/손익 표, 차트, 시간별 기록(진입/청산/누락/손실 한도), 규칙표를 보여 줘요.</li><li>데이터가 빠진 날은 새로 매수하지 않고, 보유 중이면 청산/미청산 상태를 표시해요. 15:10에 못 끝냈으면 &#x27;다 팔지 못했어요&#x27; 등으로 표시해요.</li><li>실제 주문/자금은 없고, 예시/가상 데이터예요. 데이터가 없거나 서버를 쓸 수 없으면 안내와 함께 연습용 자료를 쓸 수 있어요.</li></ul></section><section><h2 id="s11">5. 오늘 모의매매</h2><ul><li><code>live_server.py</code>가 1분마다 10종목의 토스 1분봉을 모아 <code>/api/live</code>로 넘겨요. 앱은 10초마다 받아 최신 봉으로 규칙을 다시 계산해요.</li><li>적용된 규칙은 60일 테스트에서 고른 규칙 또는 기본 규칙이고, 브라우저 로컬에 저장돼요. 종목별 현재가/시작 대비/VWAP/흐름/거래량/RSI/맞은 조건/상태/손익, 총액, 기본 규칙/그냥 보유 비교, 체결 기록, 규칙표를 보여 줘요.</li><li>15:10 이후에는 전체 결과를 리포트의 &#x27;모의매매 결과&#x27;에 남겨요. 서버가 꺼지면 마지막 스냅샷(<code>live.local.js</code>)이나 오프라인 안내를 보여 줘요.</li><li>실제 주문/계좌/자금은 쓰지 않고, 토스 API는 데이터/현재가 조회만 해요. 실시간 화면은 localhost 서버에서만 열고, 파일을 직접 열면 오프라인 안내를 보여 줘요.</li></ul></section><section><h2 id="s12">6. 리포트</h2><ul><li>&#x27;60일 테스트 결과&#x27;는 테스트/AI 코치/추천 기록을, &#x27;모의매매 결과&#x27;는 하루 평가 기록을, &#x27;퀴즈 기록&#x27;은 퀴즈/설명/결정(옛 기록)을 보여 줘요.</li><li>각 표에는 요약과 데이터 출처(서버의 <code>output/app-report.jsonl</code> 또는 브라우저 저장)가 표시되고, 표는 5개씩 페이징해요. 이전 &#x27;표로 복사하기&#x27; 버튼은 제거됐어요.</li><li>서버에 있으면 JSONL을 읽고, 없으면 브라우저 저장소를 읽어요. 같은 id는 최신 기록을 유지하고, 옛 퀴즈 기록은 한 번만 이전해요.</li><li>퀴즈 표의 결정/이유는 옛 기록에는 남아 있고, 새 기록은 비어 있을 수 있어요. 시세나 개인 정보는 리포트에 넣지 않아요.</li></ul></section><section><h2 id="s13">7. 공통 엔진과 데이터</h2><ul><li>매매 판단은 v2.2 규칙 기반 엔진이에요. 10:45 첫 판단, 14:55 마지막, 15:10 청산, 5분봉/VWAP/5·20 평균/거래량 1.5배, 하루 최대 3회, 손절 -1%/익절 +1.5%, 같은 봉이면 손절, 다음 1분 시가 체결, 손절 후 30분 재진입 금지, 하루 -1% 신규 매수 잠금, 850만원 이하 20% 한도, 750만원 이하 정지, 현금 10% 이상, 수수료/세금/슬리피지/틱을 적용해요.</li><li><code>engine.js</code>는 파이썬 엔진과 같은 결과를 내도록 옮긴 것이고, 테스트는 결측/백필/부분일/규칙 조합을 확인해요. AI는 매매 예측을 하지 않고 코치/퀴즈/설명 보조예요.</li><li>10종목, 1,000만원씩, 1분봉 09:00~15:10(371봉)이 기본이에요. 60일 테스트는 2026-09-28~12-23에서 11/19를 뺀 60거래일을 쓰고, 10종목×60일=600 종목-일이에요.</li><li><code>app/data.local.js</code>는 <code>data/minute</code>, <code>minute_test</code>, <code>minute_new</code>의 CSV에서 만든 7.5MB 로컬 파일이고, <code>sample.js</code>는 3종목/2일의 연습용 가상 자료예요. <code>build_app_data.py</code>가 생성해요.</li><li><code>app/v1-result.html</code>은 예전 단일 화면(NAVER v1 결과) 예제이고, 현재 탭의 핵심 기능은 아니에요. 푸터에서 예전 화면으로 열 수 있어요.</li></ul></section><section><h2 id="s14">8. 지원 서버와 데이터 준비</h2><ul><li><code>live_server.py</code>: 127.0.0.1:8765에서 앱/발표 화면을 서빙하고, <code>/api/live</code>, <code>/api/report</code>, <code>/api/ai/coach</code>, <code>/api/ai/quiz</code>, <code>/api/ai/explain</code>을 제공해요. 1분마다 시세를 모으고, 허용 경로만 서빙하며, <code>.env</code>/데이터/원본 파일은 막아요. 리포트는 <code>output/app-report.jsonl</code>에 남겨요.</li><li><code>upstage_ai.py</code>: Upstage Solar(<code>solar-pro-4</code>)로 코치/퀴즈/설명을 처리하고, 규칙 값/근거 숫자/문제 답의 일관성을 검사해요. 시세 원문은 보내지 않고 요약/분석표만 보내요. 키는 <code>.env</code>의 <code>UPSTAGE_API_KEY</code>를 읽고 브라우저로 보내지 않아요.</li><li><code>build_app_data.py</code>: 1분봉 CSV를 <code>app/data.local.js</code>로 만들어요. <code>app/sample.js</code>는 서버/데이터가 없을 때의 연습용 자료예요.</li><li>서버를 끄면 라이브/AI는 제한되고, 앱을 파일로 열면 오프라인/연습용 자료가 될 수 있어요. <code>.env</code>, <code>app/data.local.js</code>, <code>app/live.local.js</code>는 저장소에 올리지 않아요.</li></ul></section><section><h2 id="s15">9. 현재 상태와 한계</h2><ul><li>현재 코드 기준: 결정 폼 제거, 한 줄 결론 유지, 리포트 복사 버튼 제거/5개 페이징, AI 코치 40거래 경고만 있음(자동 차단 아님), 시작&gt;끝일 때 끝을 14:55로 재설정하는 동작이 있어요.</li><li>실제 주문/자금은 없고, 매매 판단은 규칙 기반이에요. AI 코치/퀴즈는 서버/키가 필요하고, 라이브는 토스 시세/키가 필요해요.</li><li>리포트는 한 사용자의 사용 기록일 수 있고, 60일 결과는 한 시장 국면의 파일럿이에요. 사용자 테스트/다인 검증은 아직 별도 자료가 없어요.</li><li>데이터/개인정보는 로컬 중심이지만, 서버/브라우저 저장 위치와 백업 정책은 운영 환경에서 확인이 필요해요.</li></ul></section>
+</main>
+<script type="text/markdown" id="report-source">
+<\!-- request: app/에 있는 기능을 명세로 뽑아줘 -->
+# app/ 기능 명세
+
+2026-12-29 기준 · app/ 화면과 지원 서버/데이터 준비 범위
+
+app/은 실제 주문·자금 없이 10종목 가상 매매를 학습하고 검증하는 단일 페이지 앱이에요. 60일 테스트, 하루 돌려보기, 오늘 모의매매, 리포트 4개 탭과 AI 코치/퀴즈/설명, 용어 카드, 리포트 5개 페이징을 제공해요. 데이터는 로컬 생성 파일이나 연습용 가상 자료를 쓰고, 라이브 시세와 AI 기능은 localhost 서버와 키가 필요해요.
+
+## 1. 범위와 전제
+
+- 범위: `app/`의 화면과 클라이언트 기능이에요. `live_server.py`, `upstage_ai.py`, `build_app_data.py`는 지원 기능으로 적었어요.
+- 가상 매매: 종목 10개, 종목별 1,000만원, 합계 1억원이에요. 실제 주문·계좌·자금은 사용하지 않아요.
+- 데이터: 토스증권 1분봉(09:00~15:10, 하루 371봉)을 기준으로 하고, 없으면 `sample.js`의 연습용 가상 자료를 써요.
+- 현재 코드: 결정 폼은 없고 한 줄 결론이 남아 있어요. 리포트 복사 버튼은 없고 표당 5개씩 보여요. AI 코치/퀴즈는 서버가 켜져 있을 때 동작해요.
+- 전제: `app/data.local.js`와 `app/live.local.js`는 로컬 생성/캐시 파일이고 `.gitignore` 대상이에요. `.env`의 키도 로컬 전용이에요.
+
+## 2. 화면과 탭
+
+| 탭 | 목적 | 주요 입력 | 결과/출력 |
+|---|---|---|---|
+| 60일 테스트 | 규칙을 고르고 60일을 학습/확인 기간으로 돌려 비교 | 규칙 13개, AI 코치 바람 | 비교표/차트/종목별/분석/퀴즈/설명/한 줄 결론 |
+| 하루 돌려보기 | 선택한 종목의 하루를 한 번 실행 | 종목, 날짜, 규칙(60일 테스트 또는 기본) | 손익/비교, 차트/시간별 기록, 규칙표 |
+| 오늘 모의매매 | 오늘 10종목의 실시간/저장 시세로 규칙 실행 | 적용된 규칙(60일 테스트에서 선택) | 종목별 지표/총액/체결/규칙, 오프라인 스냅샷 |
+| 리포트 | 테스트/모의매매/퀴즈 기록 요약 | 없음(열람) | 3개 표, 요약, 5개 페이징 |
+
+- 상단 탭은 키보드 화살표로도 이동할 수 있고, 주소의 `#탭이름`으로 탭을 열 수 있어요.
+- 모든 화면은 모바일에서 한 열로 바뀌고, 표는 가로 스크롤 또는 열 축소를 사용해요.
+- 공통 용어 카드는 `learn.js`에 있고, 글에 나온 용어를 누르면 뜻/헷갈리기 쉬운 점/오늘의 예를 보여 줘요.
+
+## 3. 60일 테스트
+
+### 3.1 규칙 입력
+
+- 규칙 13개를 '언제 살까'(9개)와 '언제 팔까'(4개) 묶음으로 보여 줘요. 각 항목 이름은 용어 카드로 연결되고, 기본값과 다르면 셀 배경이 칠해져요.
+- '기본 규칙으로 되돌리기'와 '60일 테스트하기'가 있어요. 값을 바꾸면 코치와 하던 이야기는 새로 시작해요.
+- 잘못된 값은 기본값으로 바꾸고, 시작이 끝보다 늦으면 끝을 14:55로 다시 잡아요(현재 구현).
+- 테스트 기간은 데이터 설정에서 고정된 2026-09-28~2026-12-23, 60거래일이고, 앞 40일은 규칙 선택, 뒤 20일은 확인용이에요. 11/19는 1분봉 공백으로 제외돼요.
+- 종목 10개에 각각 1,000만원, 합계 1억원으로 계산하고, 종목별로 다음 날 현금을 이어 가요.
+
+| 항목 | 기본값 | 선택 범위 | 설명 |
+|---|---:|---|---|
+| 오늘 평균가(VWAP) | 켬 | 켬/안 봄 | 5분봉 종가가 당일 VWAP보다 높을 때 |
+| 최근 흐름 | 켬 | 켬/안 봄 | 최근 5개 5분봉 평균이 20개 평균보다 높을 때 |
+| 거래량 | 1.5배 | 0/1/1.5/2/3배 | 현재 거래량이 이전 20개 평균의 해당 배 이상 |
+| 오전 고점 돌파 | 끔 | 켬/안 봄 | 09:00~10:00 최고가보다 높을 때 |
+| 과열 피하기(RSI) | 끔 | 0/60/70/80 | RSI가 해당 값 이상이면 사지 않음 |
+| 평균가와 거리 | 끔 | 0/0.5%/1%/2% | VWAP보다 해당 비율 넘게 비싸면 사지 않음 |
+| 사기 시작 | 10:45 | 10:45/12:00/13:00 | 이 시각부터 매수 판단 |
+| 사기 끝 | 14:55 | 14:55/13:00/12:00 | 이 시각까지 매수 판단 |
+| 하루 횟수 | 3번 | 1/2/3번 | 종목당 하루 최대 매수 횟수 |
+| 손절 | -1% | -0.5/-1/-1.5/-2/-3% | 다음 1분에 전량 매도 |
+| 익절 | +1.5% | 0/1/1.5/2/3/5% | 다음 1분에 전량 매도 |
+| 추적 손절 | 끔 | 0/0.5/1/2% | 최고가에서 해당 폭 내려오면 매도 |
+| 시간 청산 | 끔 | 0/30/60/120분 | 산 지 해당 시간이 지나면 매도 |
+
+### 3.2 테스트와 결과
+
+- `backtest`는 규칙별로 학습/확인/전체 수익률, 사고판 횟수, 종목별 손익/승률/그냥 보유 비교를 계산해요. `그냥 보유`는 첫날 40% 매수 후 보유, `조건 없이 사기`는 매수 조건을 끄고, `비용 안 냈다면`은 수수료/세금/슬리피지를 0으로 둔 결과예요.
+- 결과 화면은 제목/손익, 규칙 설명, 비교표(이 규칙/기본 규칙/그냥 보유/조건 없이/비용 없음의 학습/확인/전체/횟수), 판정 문장, 자산 차트, 종목별 표, 사실/분석표, 퀴즈, 설명, 한 줄 결론, '오늘 모의매매에 적용하기' 순서로 구성돼요.
+- 판정은 확인 기간의 규칙/기본/보유 비교와 '덜 잃는 규칙이지 버는 규칙은 아님' 같은 주의 문장으로 표시해요. 이 화면은 성과 판정이라기보다 규칙 비교용이에요.
+- 거래 분석표는 판 이유, 산 시각, 거래량 구간, RSI 구간, VWAP 거리, 보유 시간, 종목별로 묶어요. AI 코치는 이 표를 읽고 피드백을 만들어요.
+- 테스트할 때마다 리포트에 `60일 테스트` 기록으로 남겨요. 서버/로컬 저장 여부에 따라 저장 위치가 달라요.
+
+### 3.3 AI 코치
+
+- '지금 규칙 피드백 받기'를 누르면 앞 40일 분석표, 지금까지 시도한 규칙과 결과, 사용자의 바람을 `/api/ai/coach`로 보내요. 코치는 확인 기간(뒤 20일)을 보지 않아요.
+- 코치는 잃은 원인 2개와 근거, 규칙 변경 1~2개, 가설, 틀릴 이유를 돌려줘요. 앱은 규칙이 허용된 값인지, 근거가 분석표 숫자와 맞는지 확인하고, 다음 규칙으로 다시 테스트해 앞/뒤 결과를 보여 줘요.
+- 앞 40일 거래가 40건 미만이면 '우연일 수 있어요' 경고를 띄워요. 현재 서버는 40건 미만을 자동 차단하지 않고 앱이 경고만 해요.
+- 코치가 제안한 규칙을 반복할 수 있고, 결과를 바꿀 때마다 피드백이 쌓여요. AI 답/모델/지연/토큰은 리포트에 요약으로 남고, 원문/지연 로그는 별도 수집이 필요해요.
+- 서버가 꺼져 있거나 키가 없으면 오류 안내를 보여 주고, 기본 문제/기존 화면으로 폴백해요.
+
+### 3.4 퀴즈와 설명
+
+- 테스트/피드백이 있으면 피드백과 용어 설명으로 AI 문제 3개를 만들고, AI가 다시 풀어 답이 분명한 문제만 남겨요. 틀리면 같은 용어의 다른 문제나 기본 문제로 다시 풀 수 있어요.
+- 퀴즈 결과는 첫 시도/재시도 점수, 틀린 용어, 카드 열람 횟수, 설명, 결정/이유(옛 기록)로 저장돼요. 새 기록에는 결정/이유가 비어 있어요.
+- '내 말로 설명하기'는 용어/뜻/헷갈리기 점과 학생 설명을 `/api/ai/explain`으로 보내 이해도/피드백/더 생각할 질문을 받아요. 퀴즈를 푼 뒤라면 퀴즈 기록에 저장돼요.
+- AI 서버/키가 없거나 문제가 생기면 기본 카드로 만든 문제나 오류 안내를 보여 줘요.
+
+### 3.5 한 줄 결론과 적용
+
+- 한 줄 결론은 확인 기간의 규칙 수익률과 '그냥 보유' 수익률, 확인 기간 거래 수를 비교해 '맡겨볼 만하다/더 확인하자/맡기지 말자' 쪽과 표본 한계를 한 줄로 제안해요. 거래가 없거나 10건 미만이면 판단을 미루라고 해요.
+- '오늘 모의매매에 적용하기'는 고른 규칙을 라이브 탭에 적용하고 화면을 옮겨요. 규칙은 브라우저 로컬에도 저장되어 새로고침해도 유지돼요.
+- 현재 코드에는 결정 폼 대신 이 한 줄 결론이 남아 있어요. 빼달라는 요청은 아직 반영되지 않았어요.
+
+## 4. 하루 돌려보기
+
+- 종목, 날짜, 규칙(60일 테스트에서 고른 규칙 또는 기본)을 골라 하루를 실행해요. 데이터가 있으면 마지막 봉까지, 없으면 있는 봉까지 실행해요.
+- 결과는 규칙 결과, 조건 없이 산 경우, 그냥 보유와 비교하고, 판정/손익 표, 차트, 시간별 기록(진입/청산/누락/손실 한도), 규칙표를 보여 줘요.
+- 데이터가 빠진 날은 새로 매수하지 않고, 보유 중이면 청산/미청산 상태를 표시해요. 15:10에 못 끝냈으면 '다 팔지 못했어요' 등으로 표시해요.
+- 실제 주문/자금은 없고, 예시/가상 데이터예요. 데이터가 없거나 서버를 쓸 수 없으면 안내와 함께 연습용 자료를 쓸 수 있어요.
+
+## 5. 오늘 모의매매
+
+- `live_server.py`가 1분마다 10종목의 토스 1분봉을 모아 `/api/live`로 넘겨요. 앱은 10초마다 받아 최신 봉으로 규칙을 다시 계산해요.
+- 적용된 규칙은 60일 테스트에서 고른 규칙 또는 기본 규칙이고, 브라우저 로컬에 저장돼요. 종목별 현재가/시작 대비/VWAP/흐름/거래량/RSI/맞은 조건/상태/손익, 총액, 기본 규칙/그냥 보유 비교, 체결 기록, 규칙표를 보여 줘요.
+- 15:10 이후에는 전체 결과를 리포트의 '모의매매 결과'에 남겨요. 서버가 꺼지면 마지막 스냅샷(`live.local.js`)이나 오프라인 안내를 보여 줘요.
+- 실제 주문/계좌/자금은 쓰지 않고, 토스 API는 데이터/현재가 조회만 해요. 실시간 화면은 localhost 서버에서만 열고, 파일을 직접 열면 오프라인 안내를 보여 줘요.
+
+## 6. 리포트
+
+- '60일 테스트 결과'는 테스트/AI 코치/추천 기록을, '모의매매 결과'는 하루 평가 기록을, '퀴즈 기록'은 퀴즈/설명/결정(옛 기록)을 보여 줘요.
+- 각 표에는 요약과 데이터 출처(서버의 `output/app-report.jsonl` 또는 브라우저 저장)가 표시되고, 표는 5개씩 페이징해요. 이전 '표로 복사하기' 버튼은 제거됐어요.
+- 서버에 있으면 JSONL을 읽고, 없으면 브라우저 저장소를 읽어요. 같은 id는 최신 기록을 유지하고, 옛 퀴즈 기록은 한 번만 이전해요.
+- 퀴즈 표의 결정/이유는 옛 기록에는 남아 있고, 새 기록은 비어 있을 수 있어요. 시세나 개인 정보는 리포트에 넣지 않아요.
+
+## 7. 공통 엔진과 데이터
+
+- 매매 판단은 v2.2 규칙 기반 엔진이에요. 10:45 첫 판단, 14:55 마지막, 15:10 청산, 5분봉/VWAP/5·20 평균/거래량 1.5배, 하루 최대 3회, 손절 -1%/익절 +1.5%, 같은 봉이면 손절, 다음 1분 시가 체결, 손절 후 30분 재진입 금지, 하루 -1% 신규 매수 잠금, 850만원 이하 20% 한도, 750만원 이하 정지, 현금 10% 이상, 수수료/세금/슬리피지/틱을 적용해요.
+- `engine.js`는 파이썬 엔진과 같은 결과를 내도록 옮긴 것이고, 테스트는 결측/백필/부분일/규칙 조합을 확인해요. AI는 매매 예측을 하지 않고 코치/퀴즈/설명 보조예요.
+- 10종목, 1,000만원씩, 1분봉 09:00~15:10(371봉)이 기본이에요. 60일 테스트는 2026-09-28~12-23에서 11/19를 뺀 60거래일을 쓰고, 10종목×60일=600 종목-일이에요.
+- `app/data.local.js`는 `data/minute`, `minute_test`, `minute_new`의 CSV에서 만든 7.5MB 로컬 파일이고, `sample.js`는 3종목/2일의 연습용 가상 자료예요. `build_app_data.py`가 생성해요.
+- `app/v1-result.html`은 예전 단일 화면(NAVER v1 결과) 예제이고, 현재 탭의 핵심 기능은 아니에요. 푸터에서 예전 화면으로 열 수 있어요.
+
+## 8. 지원 서버와 데이터 준비
+
+- `live_server.py`: 127.0.0.1:8765에서 앱/발표 화면을 서빙하고, `/api/live`, `/api/report`, `/api/ai/coach`, `/api/ai/quiz`, `/api/ai/explain`을 제공해요. 1분마다 시세를 모으고, 허용 경로만 서빙하며, `.env`/데이터/원본 파일은 막아요. 리포트는 `output/app-report.jsonl`에 남겨요.
+- `upstage_ai.py`: Upstage Solar(`solar-pro-4`)로 코치/퀴즈/설명을 처리하고, 규칙 값/근거 숫자/문제 답의 일관성을 검사해요. 시세 원문은 보내지 않고 요약/분석표만 보내요. 키는 `.env`의 `UPSTAGE_API_KEY`를 읽고 브라우저로 보내지 않아요.
+- `build_app_data.py`: 1분봉 CSV를 `app/data.local.js`로 만들어요. `app/sample.js`는 서버/데이터가 없을 때의 연습용 자료예요.
+- 서버를 끄면 라이브/AI는 제한되고, 앱을 파일로 열면 오프라인/연습용 자료가 될 수 있어요. `.env`, `app/data.local.js`, `app/live.local.js`는 저장소에 올리지 않아요.
+
+## 9. 현재 상태와 한계
+
+- 현재 코드 기준: 결정 폼 제거, 한 줄 결론 유지, 리포트 복사 버튼 제거/5개 페이징, AI 코치 40거래 경고만 있음(자동 차단 아님), 시작>끝일 때 끝을 14:55로 재설정하는 동작이 있어요.
+- 실제 주문/자금은 없고, 매매 판단은 규칙 기반이에요. AI 코치/퀴즈는 서버/키가 필요하고, 라이브는 토스 시세/키가 필요해요.
+- 리포트는 한 사용자의 사용 기록일 수 있고, 60일 결과는 한 시장 국면의 파일럿이에요. 사용자 테스트/다인 검증은 아직 별도 자료가 없어요.
+- 데이터/개인정보는 로컬 중심이지만, 서버/브라우저 저장 위치와 백업 정책은 운영 환경에서 확인이 필요해요.
+</script>
+</body>
+</html>

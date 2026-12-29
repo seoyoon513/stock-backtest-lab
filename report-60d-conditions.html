@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="solar-report">
+<title>60거래일 v2.2 데이트레이딩 조건 검증</title>
+<style>
+:root { --ink: #1f2937; --muted: #667085; --line: #e4e7ec; --soft: #f6f7f9; --accent: #2f5fd0; --accent-soft: #eef3fd; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--soft); color: var(--ink); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.page { max-width: 860px; margin: 28px auto; padding: 48px 56px 56px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.report-head { padding-bottom: 18px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.report-head p { margin: 8px 0 0; color: #344054; }
+h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.3; letter-spacing: -0.01em; }
+h2 { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
+h3 { margin: 26px 0 8px; font-size: 17px; line-height: 1.45; }
+h4, h5, h6 { margin: 20px 0 6px; font-size: 15.5px; color: #344054; }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 1.4em; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--soft); font: 0.9em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { margin: 14px 0; padding: 14px 16px; border-radius: 8px; background: #111827; color: #f3f4f6; overflow-x: auto; }
+pre code { padding: 0; background: none; color: inherit; font-size: 13.5px; white-space: pre; overflow-wrap: normal; word-break: normal; }
+img { max-width: 100%; height: auto; }
+.table-wrap { margin: 14px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--soft); font-weight: 700; border-bottom: 1px solid #cfd4dc; }
+tbody tr:last-child td { border-bottom: 0; }
+table.dense { font-size: 13.5px; }
+table.dense th, table.dense td { padding: 8px 9px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+.long { min-width: 16em; }
+td:not(.nw):not(.long) { min-width: 8em; }
+.note { margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+.note p { margin: 4px 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.kpi-label { color: var(--muted); font-size: 13px; }
+.kpi-value { margin-top: 2px; font-size: 23px; font-weight: 700; line-height: 1.35; }
+.kpi-long { font-size: 18px; }
+.kpi-note { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.chart { margin: 18px 0; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.chart figcaption { margin-bottom: 8px; font-size: 14.5px; font-weight: 700; }
+.chart svg { display: block; width: 100%; height: auto; }
+.toc { margin: 16px 0; padding: 12px 18px; border-radius: 8px; background: var(--soft); }
+.toc ul { margin: 0; padding-left: 0; list-style: none; }
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page { margin: 0; padding: 26px 18px 34px; border: 0; border-radius: 0; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; margin-top: 32px; }
+}
+@page { size: A4; margin: 18mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .page { max-width: none; margin: 0; padding: 0; border: 0; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  tr, figure, .chart, .kpi, .note, pre, img { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 9.5pt; }
+  .nw { white-space: normal; }
+  .long, td:not(.nw):not(.long) { min-width: 0; }
+  pre { white-space: pre-wrap; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="report-head"><h1 id="s1">60거래일 v2.2 데이트레이딩 조건 검증</h1><p>2026-09-28~12-23, 10종목, 종목별 가상 1,000만원(합계 1억원), 토스증권 OpenAPI 1분봉으로 돌렸어요. 11/19는 09:00~10:00 봉이 비어 있어 빼고 60거래일을 썼어요. 조건 있는 매수는 조건 없는 매수보다 비용 후로도 낫지만(최종 -6.10% vs -15.56%), 비용을 빼고도 남지는 않았어요(비용 전 +0.09%). 우위의 대부분은 거래를 줄여 비용을 아끼는 데서 나왔어요.</p></header><section><h2 id="s2">1. 실험 설계</h2><h3 id="s3">규칙과 비용</h3><div class="table-wrap"><table><thead><tr><th class="nw">항목</th><th class="nw">내용</th></tr></thead><tbody><tr><td class="nw">종목</td><td class="long">삼성전자(005930), SK하이닉스(000660), 현대자동차(005380), LG화학(051910), KB금융(105560), NAVER(035420), 삼성SDI(006400), 현대모비스(012330), 삼성화재(000810), LG생활건강(051900)</td></tr><tr><td class="nw">자금</td><td>종목별 1,000만원, 합계 1억원, 매일 복리로 이어감</td></tr><tr><td class="nw">판단</td><td>10:45~14:55, 5분마다, 마감된 5분봉 21개 기준</td></tr><tr><td class="nw">진입 조건</td><td class="long">보유 없음, 5분봉 종가 &gt; 당일 VWAP, 최근 5개 평균 &gt; 최근 20개 평균, 현재 거래량 ≥ 이전 20개 평균의 1.5배</td></tr><tr><td class="nw">청산</td><td class="long">손절 -1%, 익절 +1.5%, 같은 봉에서 둘 다면 손절, 다음 1분봉 시가 체결, 15:10 전량 청산</td></tr><tr><td class="nw">리스크</td><td class="long">하루 최대 3회, 손절 후 30분 재진입 금지, 일일 -1% 신규 매수 잠금, 850만원 이하 20% 한도, 750만원 이하 정지, 현금 10% 이상</td></tr><tr><td class="nw">비용</td><td class="long">매수·매도 수수료 0.015% 각각, 매도 세금 0.20%, 슬리피지 0.065% 각각, 100원 틱</td></tr><tr><td class="nw">데이터</td><td>토스증권 OpenAPI 1분봉, 09:00~15:10, 371봉/거래일</td></tr></tbody></table></div><h3 id="s4">벤치마크: &#x27;조건 없이 사기&#x27;</h3><p>같은 5분 판단 격자에서 진입 조건만 항상 참으로 두고, 청산·리스크·최대 3회·비용은 그대로 썼어요. 진입 시점과 청산 규칙을 똑같이 두고 조건만 끄기 위한 비교예요. 그래서 거래 횟수 차이도 조건에서 나온 결과예요.</p><h3 id="s5">데이터와 기간</h3><ul><li>요일 기준 63일 중 10/05·10/09는 휴장(봉 0개), 11/19는 09:00~10:00이 비어 310봉뿐이라 그날을 뺐어요. 남은 60거래일, 10종목, 종목당 22,260봉(60×371)이에요.</li><li>10종목 모두 같은 60거래일을 썼어요. 11/19는 시장 전반의 1분봉 공백이라 특정 종목만의 문제가 아니었어요.</li><li>비용 후는 수수료·세금·슬리피지를 모두 반영한 값이고, 비용 전은 같은 규칙에서 비용만 0으로 둔 별도 실행이에요. 틱 반올림은 두 경우 모두 남아요.</li></ul><h3 id="s6">계좌 방식</h3><p>종목별로 별도 계좌를 두고, 15:10 청산 후 다음 거래일 09:00에 전일 최종 현금으로 시작해요. 그래서 60일 결과는 하루 손익의 단순 합이 아니라 복리 자산 경로예요. 10종목 합계는 각 종목 최종 자산의 합이에요.</p></section><section><h2 id="s7">2. 결과</h2><div class="kpis"><div class="kpi"><div class="kpi-label">전략(비용 후)</div><div class="kpi-value kpi-long">-6,096,515원 (-6.10%)</div><div class="kpi-note">459 왕복 거래</div></div><div class="kpi"><div class="kpi-label">무조건 매수(비용 후)</div><div class="kpi-value kpi-long">-15,564,912원 (-15.56%)</div><div class="kpi-note">1,239 왕복 거래</div></div><div class="kpi"><div class="kpi-label">조건 우위(순)</div><div class="kpi-value">+9,468,397원</div><div class="kpi-note">363/600 종목-일에서 우세</div></div><div class="kpi"><div class="kpi-label">전략(비용 전)</div><div class="kpi-value kpi-long">+90,200원 (+0.09%)</div><div class="kpi-note">비용 전 손익</div></div></div><div class="table-wrap"><table class="dense"><thead><tr><th class="nw">변형</th><th class="num nw">최종 자산</th><th class="num nw">손익</th><th class="num nw">수익률</th><th class="num nw">왕복 거래</th><th class="num nw">승/패/본전</th><th class="num nw">승률</th><th class="num nw">이익/손실 배수</th><th class="num nw">최대 낙폭</th></tr></thead><tbody><tr><td>전략(조건 있음)·비용 포함</td><td class="num nw">93,903,485원</td><td class="num nw">-6,096,515원</td><td class="num nw">-6.0965%</td><td class="num nw">459</td><td class="num nw">140/319/0</td><td class="num nw">30.50%</td><td class="num nw">0.408</td><td class="num nw">-6.10%</td></tr><tr><td class="nw">무조건 매수·비용 포함</td><td class="num nw">84,435,088원</td><td class="num nw">-15,564,912원</td><td class="num nw">-15.5649%</td><td class="num nw">1,239</td><td class="num nw">412/827/0</td><td class="num nw">33.25%</td><td class="num nw">0.434</td><td class="num nw">-15.56%</td></tr><tr><td class="nw">전략(조건 있음)·비용 전</td><td class="num nw">100,090,200원</td><td class="num nw">+90,200원</td><td class="num nw">+0.0902%</td><td class="num nw">462</td><td class="num nw">197/244/21</td><td class="num nw">42.64%</td><td class="num nw">1.013</td><td class="num nw">-1.20%</td></tr><tr><td class="nw">무조건 매수·비용 전</td><td class="num nw">98,804,200원</td><td class="num nw">-1,195,800원</td><td class="num nw">-1.1958%</td><td class="num nw">1,253</td><td class="num nw">514/701/38</td><td class="num nw">41.02%</td><td class="num nw">0.946</td><td class="num nw">-2.37%</td></tr></tbody></table></div><figure class="chart"><figcaption>비용 후 손익 비교</figcaption><svg viewBox="0 0 640 158" role="img" aria-label="비용 후 손익 비교" font-size="14" font-family="inherit" xmlns="http://www.w3.org/2000/svg"><text x="186.6" y="31.0" text-anchor="end" fill="#1f2937">전략(조건 있음)·비용 포함</text><rect x="393.7" y="17.0" width="126.9" height="18" rx="2" fill="#2f5fd0"/><text x="526.6" y="30.0" fill="#1f2937" font-size="13">-6,096,515KRW</text><text x="186.6" y="65.0" text-anchor="end" fill="#1f2937">무조건 매수·비용 포함</text><rect x="196.6" y="51.0" width="324.0" height="18" rx="2" fill="#2f5fd0"/><text x="526.6" y="64.0" fill="#1f2937" font-size="13">-15,564,912KRW</text><text x="186.6" y="99.0" text-anchor="end" fill="#1f2937">전략(조건 있음)·비용 전</text><rect x="520.6" y="85.0" width="1.9" height="18" rx="2" fill="#2f5fd0"/><text x="528.4" y="98.0" fill="#1f2937" font-size="13">90,200KRW</text><text x="186.6" y="133.0" text-anchor="end" fill="#1f2937">무조건 매수·비용 전</text><rect x="495.7" y="119.0" width="24.9" height="18" rx="2" fill="#2f5fd0"/><text x="526.6" y="132.0" fill="#1f2937" font-size="13">-1,195,800KRW</text><line x1="520.6" y1="10" x2="520.6" y2="150" stroke="#1f2937" stroke-width="1"/></svg></figure><p>비용 전/후 차이(비용 총액)는 전략이 6,186,715원, 무조건 매수가 14,369,112원이에요. 전략의 수수료 503,563원과 세금 3,354,851원을 합치면 3,858,414원이고, 나머지는 슬리피지와 비용이 수량·거래를 바꾼 효과예요. 무조건 매수는 수수료 1,192,959원과 세금 7,946,651원(합 9,139,610원)에 같은 나머지가 붙어요. 거래 횟수가 459회 vs 1,239회로 63% 적은 것이 비용 총액 차이의 큰 부분이에요.</p><aside class="note"><p>승률은 전략이 30.50%로 무조건 매수(33.25%)보다 낮아요. 그래도 총손실이 훨씬 작은 이유는 손실이 난 거래 수가 319건 vs 827건으로 적기 때문이에요. 건당 이익/손실 비율은 0.408 vs 0.434로 전략이 조금 낮아요.</p></aside></section><section><h2 id="s8">3. 조건이 도움이 됐나</h2><p>600개 종목-일 비교(전략-무조건의 일별 수익률 차이)와, 이를 날짜별 60개·종목별 10개로 묶은 집계를 봤어요.</p><div class="table-wrap"><table class="dense"><thead><tr><th class="nw">집계 수준</th><th class="num nw">비교</th><th class="num nw">전략 우세</th><th class="num nw">열위</th><th class="num nw">같음</th><th class="num nw">평균 차이</th><th class="num nw">중앙값</th><th class="num nw">윌콕슨 p</th><th class="num nw">Cohen&#x27;s d</th></tr></thead><tbody><tr><td class="nw">600 종목-일·비용 포함</td><td class="num nw">600</td><td class="num nw">363</td><td class="num nw">237</td><td class="num nw">0</td><td class="num nw">+0.1755%</td><td class="num nw">+0.1392%</td><td class="num nw">&lt;0.001</td><td class="num nw">0.3045</td></tr><tr><td class="nw">60일 집계·비용 포함</td><td class="num nw">60</td><td class="num nw">42</td><td class="num nw">18</td><td class="num nw">0</td><td class="num nw">+0.1755%</td><td class="num nw">+0.1790%</td><td class="num nw">8.2e-05</td><td class="num nw">0.5122</td></tr><tr><td class="nw">10종목 집계·비용 포함</td><td class="num nw">10</td><td class="num nw">10</td><td class="num nw">0</td><td class="num nw">0</td><td class="num nw">+0.1755%</td><td class="num nw">+0.1666%</td><td class="num nw">0.001953</td><td class="num nw">2.96</td></tr><tr><td class="nw">600 종목-일·비용 전</td><td class="num nw">600</td><td class="num nw">294</td><td class="num nw">298</td><td class="num nw">8</td><td class="num nw">+0.0204%</td><td class="num nw">0.0000%</td><td class="num nw">0.157</td><td class="num nw">0.0373</td></tr><tr><td class="nw">60일 집계·비용 전</td><td class="num nw">60</td><td class="num nw">35</td><td class="num nw">25</td><td class="num nw">0</td><td class="num nw">+0.0204%</td><td class="num nw">+0.0435%</td><td class="num nw">0.357</td><td class="num nw">0.0588</td></tr><tr><td class="nw">10종목 집계·비용 전</td><td class="num nw">10</td><td class="num nw">5</td><td class="num nw">5</td><td class="num nw">0</td><td class="num nw">+0.0204%</td><td class="num nw">+0.0083%</td><td class="num nw">0.322</td><td class="num nw">0.3853</td></tr></tbody></table></div><ul><li>비용 후: 600·60·10 단위 모두 전략이 우세했고, 윌콕슨 검정도 유의했어요. 600개 평균 차이의 95% 부트스트랩 신뢰구간은 +0.1291%~+0.2219%, 중앙값은 +0.0762%~+0.2104%로 0을 포함하지 않아요.</li><li>비용 전: 600·60·10 단위 모두 유의하지 않았어요. 600개 평균 차이의 95% 신뢰구간은 -0.0231%~+0.0636%, 중앙값은 -0.0286%~+0.0501%로 0을 포함해요.</li><li>해석: 비용 후 우위는 일관된 반면, 비용 전 알파는 통계적으로 확인되지 않았어요. 즉, 전략의 순우위는 대부분 비용 절감에서 나온 것이고, 조건 자체의 순수한 가격 우위는 작고 불안정해요.</li></ul><figure class="chart"><figcaption>600개 종목-일 비교(승/패/무)</figcaption><svg viewBox="0 0 640 330" role="img" aria-label="600개 종목-일 비교(승/패/무)" font-size="14" font-family="inherit" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="12" height="12" rx="2" fill="#2f5fd0"/><text x="26" y="18" fill="#1f2937">전략 우세</text><rect x="112" y="8" width="12" height="12" rx="2" fill="#e08a2b"/><text x="130" y="18" fill="#1f2937">열위</text><rect x="180" y="8" width="12" height="12" rx="2" fill="#2f9d7e"/><text x="198" y="18" fill="#1f2937">같음</text><text x="632" y="18" text-anchor="end" fill="#667085" font-size="13">단위: 개</text><line x1="38.4" y1="296.0" x2="626" y2="296.0" stroke="#1f2937" stroke-width="1"/><text x="30.4" y="300.0" text-anchor="end" fill="#667085" font-size="13">0</text><line x1="38.4" y1="233.5" x2="626" y2="233.5" stroke="#e4e7ec" stroke-width="1"/><text x="30.4" y="237.5" text-anchor="end" fill="#667085" font-size="13">100</text><line x1="38.4" y1="171.0" x2="626" y2="171.0" stroke="#e4e7ec" stroke-width="1"/><text x="30.4" y="175.0" text-anchor="end" fill="#667085" font-size="13">200</text><line x1="38.4" y1="108.5" x2="626" y2="108.5" stroke="#e4e7ec" stroke-width="1"/><text x="30.4" y="112.5" text-anchor="end" fill="#667085" font-size="13">300</text><line x1="38.4" y1="46.0" x2="626" y2="46.0" stroke="#e4e7ec" stroke-width="1"/><text x="30.4" y="50.0" text-anchor="end" fill="#667085" font-size="13">400</text><text x="185.3" y="316.0" text-anchor="middle" fill="#1f2937">비용 포함</text><text x="479.1" y="316.0" text-anchor="middle" fill="#1f2937">비용 전</text><rect x="90.3" y="69.1" width="62.0" height="226.9" rx="2" fill="#2f5fd0"/><text x="121.3" y="64.1" text-anchor="middle" fill="#1f2937" font-size="13">363</text><rect x="384.1" y="112.2" width="62.0" height="183.8" rx="2" fill="#2f5fd0"/><text x="415.1" y="107.2" text-anchor="middle" fill="#1f2937" font-size="13">294</text><rect x="154.3" y="147.9" width="62.0" height="148.1" rx="2" fill="#e08a2b"/><text x="185.3" y="142.9" text-anchor="middle" fill="#1f2937" font-size="13">237</text><rect x="448.1" y="109.8" width="62.0" height="186.2" rx="2" fill="#e08a2b"/><text x="479.1" y="104.8" text-anchor="middle" fill="#1f2937" font-size="13">298</text><rect x="218.3" y="296.0" width="62.0" height="0.5" rx="2" fill="#2f9d7e"/><text x="249.3" y="291.0" text-anchor="middle" fill="#1f2937" font-size="13">0</text><rect x="512.1" y="291.0" width="62.0" height="5.0" rx="2" fill="#2f9d7e"/><text x="543.1" y="286.0" text-anchor="middle" fill="#1f2937" font-size="13">8</text></svg></figure></section><section><h2 id="s9">4. 종목별 결과</h2><p>비용 후 기준이에요. 전략은 10종목 모두 손실이 났지만, 무조건 매수보다 손실이 작았어요. 비용 전은 5종목에서 전략이 앞섰고 5종목에서 뒤졌어요.</p><div class="table-wrap"><table class="dense"><thead><tr><th class="nw">종목</th><th class="num nw">전략 비용 후 손익</th><th class="num nw">무조건 비용 후 손익</th><th class="num nw">차이</th><th class="num nw">전략 비용 전 손익</th><th class="num nw">무조건 비용 전 손익</th><th class="num nw">비용 전 차이</th><th class="num nw">비용 후 우위 일수</th></tr></thead><tbody><tr><td class="nw">삼성전자</td><td class="num nw">-103,648원</td><td class="num nw">-1,742,499원</td><td class="num nw">+1,638,851원</td><td class="num nw">+413,200원</td><td class="num nw">-330,300원</td><td class="num nw">+743,500원</td><td class="num nw">45/60</td></tr><tr><td class="nw">SK하이닉스</td><td class="num nw">-675,989원</td><td class="num nw">-1,833,701원</td><td class="num nw">+1,157,712원</td><td class="num nw">-44,500원</td><td class="num nw">-371,500원</td><td class="num nw">+327,000원</td><td class="num nw">40/60</td></tr><tr><td class="nw">현대자동차</td><td class="num nw">-344,474원</td><td class="num nw">-1,549,654원</td><td class="num nw">+1,205,181원</td><td class="num nw">+217,500원</td><td class="num nw">-127,300원</td><td class="num nw">+344,800원</td><td class="num nw">37/60</td></tr><tr><td class="nw">LG화학</td><td class="num nw">-788,143원</td><td class="num nw">-1,507,437원</td><td class="num nw">+719,294원</td><td class="num nw">-28,100원</td><td class="num nw">+209,200원</td><td class="num nw">-237,300원</td><td class="num nw">31/60</td></tr><tr><td class="nw">KB금융</td><td class="num nw">-588,443원</td><td class="num nw">-1,568,007원</td><td class="num nw">+979,564원</td><td class="num nw">-106,800원</td><td class="num nw">-275,900원</td><td class="num nw">+169,100원</td><td class="num nw">38/60</td></tr><tr><td class="nw">NAVER</td><td class="num nw">-440,764원</td><td class="num nw">-1,462,980원</td><td class="num nw">+1,022,216원</td><td class="num nw">+22,300원</td><td class="num nw">-363,300원</td><td class="num nw">+385,600원</td><td class="num nw">36/60</td></tr><tr><td class="nw">삼성SDI</td><td class="num nw">-799,462원</td><td class="num nw">-1,609,318원</td><td class="num nw">+809,856원</td><td class="num nw">-70,300원</td><td class="num nw">-1,600원</td><td class="num nw">-68,700원</td><td class="num nw">35/60</td></tr><tr><td class="nw">현대모비스</td><td class="num nw">-958,343원</td><td class="num nw">-1,586,373원</td><td class="num nw">+628,031원</td><td class="num nw">-266,200원</td><td class="num nw">-107,100원</td><td class="num nw">-159,100원</td><td class="num nw">37/60</td></tr><tr><td class="nw">삼성화재</td><td class="num nw">-755,008원</td><td class="num nw">-1,474,679원</td><td class="num nw">+719,671원</td><td class="num nw">-66,500원</td><td class="num nw">-500원</td><td class="num nw">-66,000원</td><td class="num nw">36/60</td></tr><tr><td class="nw">LG생활건강</td><td class="num nw">-642,241원</td><td class="num nw">-1,230,264원</td><td class="num nw">+588,022원</td><td class="num nw">+19,600원</td><td class="num nw">+172,500원</td><td class="num nw">-152,900원</td><td class="num nw">28/60</td></tr></tbody></table></div><figure class="chart"><figcaption>비용 후 전략-무조건 손익 차이</figcaption><svg viewBox="0 0 640 362" role="img" aria-label="비용 후 전략-무조건 손익 차이" font-size="14" font-family="inherit" xmlns="http://www.w3.org/2000/svg"><text x="78.2" y="31.0" text-anchor="end" fill="#1f2937">삼성전자</text><rect x="88.2" y="17.0" width="449.3" height="18" rx="2" fill="#2f5fd0"/><text x="543.5" y="30.0" fill="#1f2937" font-size="13">1,638,851KRW</text><text x="78.2" y="65.0" text-anchor="end" fill="#1f2937">SK하이닉스</text><rect x="88.2" y="51.0" width="317.4" height="18" rx="2" fill="#2f5fd0"/><text x="411.6" y="64.0" fill="#1f2937" font-size="13">1,157,712KRW</text><text x="78.2" y="99.0" text-anchor="end" fill="#1f2937">현대자동차</text><rect x="88.2" y="85.0" width="330.4" height="18" rx="2" fill="#2f5fd0"/><text x="424.6" y="98.0" fill="#1f2937" font-size="13">1,205,181KRW</text><text x="78.2" y="133.0" text-anchor="end" fill="#1f2937">LG화학</text><rect x="88.2" y="119.0" width="197.2" height="18" rx="2" fill="#2f5fd0"/><text x="291.4" y="132.0" fill="#1f2937" font-size="13">719,294KRW</text><text x="78.2" y="167.0" text-anchor="end" fill="#1f2937">KB금융</text><rect x="88.2" y="153.0" width="268.5" height="18" rx="2" fill="#2f5fd0"/><text x="362.8" y="166.0" fill="#1f2937" font-size="13">979,564KRW</text><text x="78.2" y="201.0" text-anchor="end" fill="#1f2937">NAVER</text><rect x="88.2" y="187.0" width="280.2" height="18" rx="2" fill="#2f5fd0"/><text x="374.5" y="200.0" fill="#1f2937" font-size="13">1,022,216KRW</text><text x="78.2" y="235.0" text-anchor="end" fill="#1f2937">삼성SDI</text><rect x="88.2" y="221.0" width="222.0" height="18" rx="2" fill="#2f5fd0"/><text x="316.3" y="234.0" fill="#1f2937" font-size="13">809,856KRW</text><text x="78.2" y="269.0" text-anchor="end" fill="#1f2937">현대모비스</text><rect x="88.2" y="255.0" width="172.2" height="18" rx="2" fill="#2f5fd0"/><text x="266.4" y="268.0" fill="#1f2937" font-size="13">628,031KRW</text><text x="78.2" y="303.0" text-anchor="end" fill="#1f2937">삼성화재</text><rect x="88.2" y="289.0" width="197.3" height="18" rx="2" fill="#2f5fd0"/><text x="291.5" y="302.0" fill="#1f2937" font-size="13">719,671KRW</text><text x="78.2" y="337.0" text-anchor="end" fill="#1f2937">LG생활건강</text><rect x="88.2" y="323.0" width="161.2" height="18" rx="2" fill="#2f5fd0"/><text x="255.4" y="336.0" fill="#1f2937" font-size="13">588,022KRW</text><line x1="88.2" y1="10" x2="88.2" y2="354" stroke="#1f2937" stroke-width="1"/></svg></figure><p>비용 전 차이는 삼성전자 +743,500원, SK하이닉스 +327,000원, 현대차 +344,800원, KB금융 +169,100원, NAVER +385,600원에서 양수였고, LG화학 -237,300원, 현대모비스 -159,100원, LG생활건강 -152,900원, 삼성SDI -68,700원, 삼성화재 -66,000원에서 음수였어요. 비용 전 우위가 모든 종목에 고르게 있는 것은 아니에요.</p></section><section><h2 id="s10">5. 해석과 한계</h2><h3 id="s11">질문에 대한 답</h3><ul><li>조건이 &#x27;조건 없이 사기&#x27;보다 나은가: 비용 후로는 그래요. 전략 -6.10% vs 무조건 -15.56%, 차이 +9,468,397원이고 10종목 전부, 60일 중 42일, 600개 종목-일 중 363개에서 우세했어요. 비용 전으로는 +0.09% vs -1.20%로 차이가 +1,286,000원이지만, 통계적으로는 유의하지 않았어요(p=0.157).</li><li>비용을 빼고도 남는가: 전략은 남지 않아요. 비용 전 +0.09%로 거의 본전이고, 비용 후 -6.10%예요. 비용 총액 6,186,715원이 수익 90,200원을 훨씬 넘겨요. 무조건 매수도 비용 전 -1.20%, 비용 후 -15.56%로 더 나빠요.</li><li>왜 이런 결과인가: 조건의 큰 값은 좋은 신호를 고르는 것보다 거래를 줄여 비용을 아끼는 것이에요. 거래가 459회 vs 1,239회로 63% 적고, 비용 총액이 6,186,715원 vs 14,369,112원으로 8,182,397원 적어요. 그 결과 비용 후 우위가 +9,468,397원 생겨요. 비용 전 우위는 +1,286,000원에 그치고, 종목별로도 5개만 양수예요.</li></ul><h3 id="s12">한계</h3><ul><li>60거래일, 10종목은 한 번의 표본이에요. 600개 종목-일 관측치는 종목과 날짜 안에서 서로 얽혀 있어(같은 날 시장 전체 움직임, 같은 종목의 연속 거래) 독립적인 600개로 보는 검정은 낙관적이에요. 그래서 날짜별 60개와 종목별 10개 집계를 함께 봤고, 비용 후 우위는 세 단위 모두 유의했지만 비용 전 우위는 모두 유의하지 않았어요.</li><li>비용은 고정 가정이에요. 수수료 0.015%, 매도 세금 0.20%, 슬리피지 0.065%, 100원 틱, 전량 체결을 가정했어요. 실제 호가 잔량·부분 체결·변동성 슬리피지·세금 변경은 반영하지 않았어요. 토스 시세에는 NXT가 섞여 있을 수 있고, 2026년 세율 0.20%도 별도 확인이 필요한 가정이에요.</li><li>공매도·공매도 비용·배당·분할·유상증자 같은 항목은 없어요. 11/19는 1분봉 공백으로 제외했고, 10/05·10/09는 휴장이라 빠졌어요. 60거래일 전체가 09:00~15:10 371봉으로 채워진 날만 썼어요.</li><li>12/24 하루 시뮬레이션은 -104,215원(4거래), 12/28 장중 실행은 -254,764원(6거래)이었어요. 이번 60일 결과도 비용 후 마이너스라, 단기 두 날의 부진과 방향이 같아요. 다만 60일은 한 가지 시장 국면의 결과이므로 &#x27;전략을 맡긴다&#x27;는 결론으로 확장하기는 어려워요.</li></ul></section><section><h2 id="s13">6. 재현</h2><ul><li>데이터: <code>fetch_minute_history.py</code>로 <code>data/minute/{심볼}.csv</code>에 1분봉을 저장했어요. 10종목 모두 60거래일, 22,260봉이에요.</li><li>백테스트: <code>python3 backtest_conditions.py --start 2026-09-28 --end 2026-12-23 --data-dir data/minute --output output/backtest_conditions_2026-09-28_2026-12-23.json</code></li><li>분석: <code>.venv/bin/python analyze_backtest.py --input output/backtest_conditions_2026-09-28_2026-12-23.json --output output/analysis_conditions_2026-09-28_2026-12-23.json</code></li><li>결과 파일: <code>output/backtest_conditions_2026-09-28_2026-12-23.json</code>, <code>output/analysis_conditions_2026-09-28_2026-12-23.json</code></li><li>엔진 비교 모드: <code>daytrading/engine.py</code>의 <code>Config.require_conditions=False</code>는 진입 조건만 항상 참으로 두고 나머지 규칙·비용·청산은 그대로 써요. 생산 기본값은 <code>True</code>예요.</li></ul></section>
+</main>
+<script type="text/markdown" id="report-source">
+<\!-- request: 오늘 토스에서 적용한 동일한 룰로 같은 10종목, 같은 규칙, 같은 비용으로 과거 60거래일을 돌려, 우리 매수 조건이 "조건 없이 사기"보다 나은지, 비용을 빼고도 남는지 확인해줘. 60거래일, 약 3개월을 추천합니다. 날짜로는 9월 말부터 12월 23일까지. -->
+# 60거래일 v2.2 데이트레이딩 조건 검증
+
+2026-09-28~12-23, 10종목, 종목별 가상 1,000만원(합계 1억원), 토스증권 OpenAPI 1분봉으로 돌렸어요. 11/19는 09:00~10:00 봉이 비어 있어 빼고 60거래일을 썼어요. 조건 있는 매수는 조건 없는 매수보다 비용 후로도 낫지만(최종 -6.10% vs -15.56%), 비용을 빼고도 남지는 않았어요(비용 전 +0.09%). 우위의 대부분은 거래를 줄여 비용을 아끼는 데서 나왔어요.
+
+## 1. 실험 설계
+
+### 규칙과 비용
+
+| 항목 | 내용 |
+|---|---|
+| 종목 | 삼성전자(005930), SK하이닉스(000660), 현대자동차(005380), LG화학(051910), KB금융(105560), NAVER(035420), 삼성SDI(006400), 현대모비스(012330), 삼성화재(000810), LG생활건강(051900) |
+| 자금 | 종목별 1,000만원, 합계 1억원, 매일 복리로 이어감 |
+| 판단 | 10:45~14:55, 5분마다, 마감된 5분봉 21개 기준 |
+| 진입 조건 | 보유 없음, 5분봉 종가 > 당일 VWAP, 최근 5개 평균 > 최근 20개 평균, 현재 거래량 ≥ 이전 20개 평균의 1.5배 |
+| 청산 | 손절 -1%, 익절 +1.5%, 같은 봉에서 둘 다면 손절, 다음 1분봉 시가 체결, 15:10 전량 청산 |
+| 리스크 | 하루 최대 3회, 손절 후 30분 재진입 금지, 일일 -1% 신규 매수 잠금, 850만원 이하 20% 한도, 750만원 이하 정지, 현금 10% 이상 |
+| 비용 | 매수·매도 수수료 0.015% 각각, 매도 세금 0.20%, 슬리피지 0.065% 각각, 100원 틱 |
+| 데이터 | 토스증권 OpenAPI 1분봉, 09:00~15:10, 371봉/거래일 |
+
+### 벤치마크: '조건 없이 사기'
+
+같은 5분 판단 격자에서 진입 조건만 항상 참으로 두고, 청산·리스크·최대 3회·비용은 그대로 썼어요. 진입 시점과 청산 규칙을 똑같이 두고 조건만 끄기 위한 비교예요. 그래서 거래 횟수 차이도 조건에서 나온 결과예요.
+
+### 데이터와 기간
+
+- 요일 기준 63일 중 10/05·10/09는 휴장(봉 0개), 11/19는 09:00~10:00이 비어 310봉뿐이라 그날을 뺐어요. 남은 60거래일, 10종목, 종목당 22,260봉(60×371)이에요.
+- 10종목 모두 같은 60거래일을 썼어요. 11/19는 시장 전반의 1분봉 공백이라 특정 종목만의 문제가 아니었어요.
+- 비용 후는 수수료·세금·슬리피지를 모두 반영한 값이고, 비용 전은 같은 규칙에서 비용만 0으로 둔 별도 실행이에요. 틱 반올림은 두 경우 모두 남아요.
+
+### 계좌 방식
+
+종목별로 별도 계좌를 두고, 15:10 청산 후 다음 거래일 09:00에 전일 최종 현금으로 시작해요. 그래서 60일 결과는 하루 손익의 단순 합이 아니라 복리 자산 경로예요. 10종목 합계는 각 종목 최종 자산의 합이에요.
+
+## 2. 결과
+
+```kpi
+| Metric | Value | Note |
+|---|---|---|
+| 전략(비용 후) | -6,096,515원 (-6.10%) | 459 왕복 거래 |
+| 무조건 매수(비용 후) | -15,564,912원 (-15.56%) | 1,239 왕복 거래 |
+| 조건 우위(순) | +9,468,397원 | 363/600 종목-일에서 우세 |
+| 전략(비용 전) | +90,200원 (+0.09%) | 비용 전 손익 |
+```
+
+| 변형 | 최종 자산 | 손익 | 수익률 | 왕복 거래 | 승/패/본전 | 승률 | 이익/손실 배수 | 최대 낙폭 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 전략(조건 있음)·비용 포함 | 93,903,485원 | -6,096,515원 | -6.0965% | 459 | 140/319/0 | 30.50% | 0.408 | -6.10% |
+| 무조건 매수·비용 포함 | 84,435,088원 | -15,564,912원 | -15.5649% | 1,239 | 412/827/0 | 33.25% | 0.434 | -15.56% |
+| 전략(조건 있음)·비용 전 | 100,090,200원 | +90,200원 | +0.0902% | 462 | 197/244/21 | 42.64% | 1.013 | -1.20% |
+| 무조건 매수·비용 전 | 98,804,200원 | -1,195,800원 | -1.1958% | 1,253 | 514/701/38 | 41.02% | 0.946 | -2.37% |
+
+```chart bar
+title: 비용 후 손익 비교
+unit: KRW
+| 변형 | 손익 |
+|---|---:|
+| 전략(조건 있음)·비용 포함 | -6096515 |
+| 무조건 매수·비용 포함 | -15564912 |
+| 전략(조건 있음)·비용 전 | 90200 |
+| 무조건 매수·비용 전 | -1195800 |
+```
+
+비용 전/후 차이(비용 총액)는 전략이 6,186,715원, 무조건 매수가 14,369,112원이에요. 전략의 수수료 503,563원과 세금 3,354,851원을 합치면 3,858,414원이고, 나머지는 슬리피지와 비용이 수량·거래를 바꾼 효과예요. 무조건 매수는 수수료 1,192,959원과 세금 7,946,651원(합 9,139,610원)에 같은 나머지가 붙어요. 거래 횟수가 459회 vs 1,239회로 63% 적은 것이 비용 총액 차이의 큰 부분이에요.
+
+> 승률은 전략이 30.50%로 무조건 매수(33.25%)보다 낮아요. 그래도 총손실이 훨씬 작은 이유는 손실이 난 거래 수가 319건 vs 827건으로 적기 때문이에요. 건당 이익/손실 비율은 0.408 vs 0.434로 전략이 조금 낮아요.
+
+## 3. 조건이 도움이 됐나
+
+600개 종목-일 비교(전략-무조건의 일별 수익률 차이)와, 이를 날짜별 60개·종목별 10개로 묶은 집계를 봤어요.
+
+| 집계 수준 | 비교 | 전략 우세 | 열위 | 같음 | 평균 차이 | 중앙값 | 윌콕슨 p | Cohen's d |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 600 종목-일·비용 포함 | 600 | 363 | 237 | 0 | +0.1755% | +0.1392% | <0.001 | 0.3045 |
+| 60일 집계·비용 포함 | 60 | 42 | 18 | 0 | +0.1755% | +0.1790% | 8.2e-05 | 0.5122 |
+| 10종목 집계·비용 포함 | 10 | 10 | 0 | 0 | +0.1755% | +0.1666% | 0.001953 | 2.96 |
+| 600 종목-일·비용 전 | 600 | 294 | 298 | 8 | +0.0204% | 0.0000% | 0.157 | 0.0373 |
+| 60일 집계·비용 전 | 60 | 35 | 25 | 0 | +0.0204% | +0.0435% | 0.357 | 0.0588 |
+| 10종목 집계·비용 전 | 10 | 5 | 5 | 0 | +0.0204% | +0.0083% | 0.322 | 0.3853 |
+
+- 비용 후: 600·60·10 단위 모두 전략이 우세했고, 윌콕슨 검정도 유의했어요. 600개 평균 차이의 95% 부트스트랩 신뢰구간은 +0.1291%~+0.2219%, 중앙값은 +0.0762%~+0.2104%로 0을 포함하지 않아요.
+- 비용 전: 600·60·10 단위 모두 유의하지 않았어요. 600개 평균 차이의 95% 신뢰구간은 -0.0231%~+0.0636%, 중앙값은 -0.0286%~+0.0501%로 0을 포함해요.
+- 해석: 비용 후 우위는 일관된 반면, 비용 전 알파는 통계적으로 확인되지 않았어요. 즉, 전략의 순우위는 대부분 비용 절감에서 나온 것이고, 조건 자체의 순수한 가격 우위는 작고 불안정해요.
+
+```chart bar
+title: 600개 종목-일 비교(승/패/무)
+unit: 개
+| 구분 | 전략 우세 | 열위 | 같음 |
+|---|---:|---:|---:|
+| 비용 포함 | 363 | 237 | 0 |
+| 비용 전 | 294 | 298 | 8 |
+```
+
+## 4. 종목별 결과
+
+비용 후 기준이에요. 전략은 10종목 모두 손실이 났지만, 무조건 매수보다 손실이 작았어요. 비용 전은 5종목에서 전략이 앞섰고 5종목에서 뒤졌어요.
+
+| 종목 | 전략 비용 후 손익 | 무조건 비용 후 손익 | 차이 | 전략 비용 전 손익 | 무조건 비용 전 손익 | 비용 전 차이 | 비용 후 우위 일수 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 삼성전자 | -103,648원 | -1,742,499원 | +1,638,851원 | +413,200원 | -330,300원 | +743,500원 | 45/60 |
+| SK하이닉스 | -675,989원 | -1,833,701원 | +1,157,712원 | -44,500원 | -371,500원 | +327,000원 | 40/60 |
+| 현대자동차 | -344,474원 | -1,549,654원 | +1,205,181원 | +217,500원 | -127,300원 | +344,800원 | 37/60 |
+| LG화학 | -788,143원 | -1,507,437원 | +719,294원 | -28,100원 | +209,200원 | -237,300원 | 31/60 |
+| KB금융 | -588,443원 | -1,568,007원 | +979,564원 | -106,800원 | -275,900원 | +169,100원 | 38/60 |
+| NAVER | -440,764원 | -1,462,980원 | +1,022,216원 | +22,300원 | -363,300원 | +385,600원 | 36/60 |
+| 삼성SDI | -799,462원 | -1,609,318원 | +809,856원 | -70,300원 | -1,600원 | -68,700원 | 35/60 |
+| 현대모비스 | -958,343원 | -1,586,373원 | +628,031원 | -266,200원 | -107,100원 | -159,100원 | 37/60 |
+| 삼성화재 | -755,008원 | -1,474,679원 | +719,671원 | -66,500원 | -500원 | -66,000원 | 36/60 |
+| LG생활건강 | -642,241원 | -1,230,264원 | +588,022원 | +19,600원 | +172,500원 | -152,900원 | 28/60 |
+
+```chart hbar
+title: 비용 후 전략-무조건 손익 차이
+unit: KRW
+| 종목 | 차이 |
+|---|---:|
+| 삼성전자 | 1638851 |
+| SK하이닉스 | 1157712 |
+| 현대자동차 | 1205181 |
+| LG화학 | 719294 |
+| KB금융 | 979564 |
+| NAVER | 1022216 |
+| 삼성SDI | 809856 |
+| 현대모비스 | 628031 |
+| 삼성화재 | 719671 |
+| LG생활건강 | 588022 |
+```
+
+비용 전 차이는 삼성전자 +743,500원, SK하이닉스 +327,000원, 현대차 +344,800원, KB금융 +169,100원, NAVER +385,600원에서 양수였고, LG화학 -237,300원, 현대모비스 -159,100원, LG생활건강 -152,900원, 삼성SDI -68,700원, 삼성화재 -66,000원에서 음수였어요. 비용 전 우위가 모든 종목에 고르게 있는 것은 아니에요.
+
+## 5. 해석과 한계
+
+### 질문에 대한 답
+
+- 조건이 '조건 없이 사기'보다 나은가: 비용 후로는 그래요. 전략 -6.10% vs 무조건 -15.56%, 차이 +9,468,397원이고 10종목 전부, 60일 중 42일, 600개 종목-일 중 363개에서 우세했어요. 비용 전으로는 +0.09% vs -1.20%로 차이가 +1,286,000원이지만, 통계적으로는 유의하지 않았어요(p=0.157).
+- 비용을 빼고도 남는가: 전략은 남지 않아요. 비용 전 +0.09%로 거의 본전이고, 비용 후 -6.10%예요. 비용 총액 6,186,715원이 수익 90,200원을 훨씬 넘겨요. 무조건 매수도 비용 전 -1.20%, 비용 후 -15.56%로 더 나빠요.
+- 왜 이런 결과인가: 조건의 큰 값은 좋은 신호를 고르는 것보다 거래를 줄여 비용을 아끼는 것이에요. 거래가 459회 vs 1,239회로 63% 적고, 비용 총액이 6,186,715원 vs 14,369,112원으로 8,182,397원 적어요. 그 결과 비용 후 우위가 +9,468,397원 생겨요. 비용 전 우위는 +1,286,000원에 그치고, 종목별로도 5개만 양수예요.
+
+### 한계
+
+- 60거래일, 10종목은 한 번의 표본이에요. 600개 종목-일 관측치는 종목과 날짜 안에서 서로 얽혀 있어(같은 날 시장 전체 움직임, 같은 종목의 연속 거래) 독립적인 600개로 보는 검정은 낙관적이에요. 그래서 날짜별 60개와 종목별 10개 집계를 함께 봤고, 비용 후 우위는 세 단위 모두 유의했지만 비용 전 우위는 모두 유의하지 않았어요.
+- 비용은 고정 가정이에요. 수수료 0.015%, 매도 세금 0.20%, 슬리피지 0.065%, 100원 틱, 전량 체결을 가정했어요. 실제 호가 잔량·부분 체결·변동성 슬리피지·세금 변경은 반영하지 않았어요. 토스 시세에는 NXT가 섞여 있을 수 있고, 2026년 세율 0.20%도 별도 확인이 필요한 가정이에요.
+- 공매도·공매도 비용·배당·분할·유상증자 같은 항목은 없어요. 11/19는 1분봉 공백으로 제외했고, 10/05·10/09는 휴장이라 빠졌어요. 60거래일 전체가 09:00~15:10 371봉으로 채워진 날만 썼어요.
+- 12/24 하루 시뮬레이션은 -104,215원(4거래), 12/28 장중 실행은 -254,764원(6거래)이었어요. 이번 60일 결과도 비용 후 마이너스라, 단기 두 날의 부진과 방향이 같아요. 다만 60일은 한 가지 시장 국면의 결과이므로 '전략을 맡긴다'는 결론으로 확장하기는 어려워요.
+
+## 6. 재현
+
+- 데이터: `fetch_minute_history.py`로 `data/minute/{심볼}.csv`에 1분봉을 저장했어요. 10종목 모두 60거래일, 22,260봉이에요.
+- 백테스트: `python3 backtest_conditions.py --start 2026-09-28 --end 2026-12-23 --data-dir data/minute --output output/backtest_conditions_2026-09-28_2026-12-23.json`
+- 분석: `.venv/bin/python analyze_backtest.py --input output/backtest_conditions_2026-09-28_2026-12-23.json --output output/analysis_conditions_2026-09-28_2026-12-23.json`
+- 결과 파일: `output/backtest_conditions_2026-09-28_2026-12-23.json`, `output/analysis_conditions_2026-09-28_2026-12-23.json`
+- 엔진 비교 모드: `daytrading/engine.py`의 `Config.require_conditions=False`는 진입 조건만 항상 참으로 두고 나머지 규칙·비용·청산은 그대로 써요. 생산 기본값은 `True`예요.</script>
+</body>
+</html>

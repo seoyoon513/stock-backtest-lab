@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동 주식 매매 봇 · 계획</title>
+<style>
+  :root {
+    --paper: #f2efe7;
+    --paper-2: #e9e4d8;
+    --card: #fbf9f3;
+    --ink: #17202a;
+    --muted: #5d6570;
+    --line: #cfc8b8;
+    --navy: #173f5f;
+    --navy-2: #24567a;
+    --buy: #a8432c;
+    --sell: #1f5f8b;
+    --hold: #6b7078;
+    --buy-bg: #f6e6df;
+    --sell-bg: #e2ebf1;
+    --hold-bg: #e9e8e2;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 40px 56px; }
+
+  .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 0 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .masthead strong { color: var(--ink); font-weight: 700; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr);
+    gap: 40px;
+    align-items: stretch;
+    padding: 48px 0 40px;
+  }
+  .eyebrow {
+    margin: 0 0 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--buy);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(34px, 4.4vw, 62px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+  }
+  .lead {
+    margin: 22px 0 0;
+    max-width: 58ch;
+    font-size: clamp(16px, 1.45vw, 19px);
+    line-height: 1.65;
+    color: #333b44;
+  }
+  .hero-meta {
+    margin: 26px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .hero-meta strong { color: var(--ink); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--navy);
+    color: #f4f1e8;
+    padding: 26px 24px 22px;
+  }
+  .stat { padding: 0 18px; border-left: 1px solid rgba(244, 241, 232, 0.25); }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat .num {
+    display: block;
+    font-size: clamp(30px, 3.4vw, 46px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .stat .label {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #d7dee4;
+  }
+  .stat-note {
+    grid-column: 1 / -1;
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(244, 241, 232, 0.25);
+    font-size: 12.5px;
+    color: #c3ccd2;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 0 18px;
+    padding-top: 22px;
+    border-top: 2px solid var(--ink);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+  .section-head p {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .diagram {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 26px 26px 18px;
+    margin: 0 0 34px;
+  }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  .diagram figcaption {
+    margin: 14px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .diagram figcaption strong { color: var(--ink); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 0 18px;
+  }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 22px 22px 24px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-head .no {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--buy);
+  }
+  .card-head h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+  .card p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
+  .card p:last-child { margin-bottom: 0; }
+  .card .who {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .card .role {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .card ul { margin: 0; padding-left: 17px; }
+  .card li { margin: 6px 0; font-size: 14.5px; line-height: 1.55; }
+  .card li::marker { color: var(--buy); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+  .chips li {
+    margin: 0;
+    padding: 6px 10px;
+    background: var(--paper-2);
+    border: 1px solid #d4cdbc;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .wide { grid-column: 1 / -1; }
+  .signal-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.6fr);
+    gap: 32px;
+    align-items: start;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0 0 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 11px 13px;
+    text-align: left;
+    vertical-align: top;
+    word-break: keep-all;
+  }
+  thead th {
+    background: var(--paper-2);
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+  tbody th {
+    width: 58%;
+    font-weight: 500;
+    background: rgba(233, 228, 216, 0.45);
+  }
+  td.signal { font-weight: 800; white-space: nowrap; }
+  .buy { color: var(--buy); }
+  .sell { color: var(--sell); }
+  .hold { color: var(--hold); }
+
+  .side-note {
+    padding: 20px 20px 18px;
+    background: var(--paper-2);
+    border: 1px solid #d4cdbc;
+  }
+  .side-note h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .side-note p { margin: 0 0 10px; font-size: 14px; line-height: 1.6; }
+  .side-note p:last-child { margin-bottom: 0; }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer p { margin: 0; }
+
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { grid-template-columns: 1fr; }
+    .stats { max-width: 640px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px 40px; }
+    .masthead { flex-direction: column; gap: 6px; }
+    .hero { padding: 34px 0 30px; }
+    .grid, .grid.three { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    .signal-band { grid-template-columns: 1fr; gap: 18px; }
+    .diagram { padding: 18px 14px 14px; }
+    .footer { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <span><strong>계획 정리</strong> · 2026.12.22</span>
+    <span>이서윤 · Android 앱 개발자 1.5년차</span>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">자동 주식 매매 봇</p>
+      <h1 id="page-title">돈을 걸지 않고<br>AI 판단을 확인</h1>
+      <p class="lead">주식을 모르는 제가 AI 판단에 매매를 맡겨도 되는지, 실제 자금 없이 가상 매매로 확인하는 계획이에요. 지금은 과거 데이터로 동작을 확인하고, 평가는 오늘 이후 토스 Open API 실시간 데이터부터 시작해요.</p>
+      <p class="hero-meta"><strong>범위:</strong> 실제 주문·실제 자금 없이, 한국 주식만, 웹(모바일에서 보기 편한 UI)으로 진행해요.</p>
+    </div>
+    <div class="stats" role="list" aria-label="핵심 수치">
+      <div class="stat" role="listitem">
+        <span class="num">1,000만원</span>
+        <span class="label">가상 자금 (실제 자금 0원)</span>
+      </div>
+      <div class="stat" role="listitem">
+        <span class="num">오늘 이후</span>
+        <span class="label">토스 Open API 데이터로 평가 시작</span>
+      </div>
+      <div class="stat" role="listitem">
+        <span class="num">0원</span>
+        <span class="label">실제 주문·실제 자금</span>
+      </div>
+      <p class="stat-note">과거 기록은 동작 확인용이고, 성과 평가에는 쓰지 않아요.</p>
+    </div>
+  </section>
+
+  <figure class="diagram">
+    <div class="section-head">
+      <h2>한눈에 보는 흐름</h2>
+      <p>데이터에서 판단·기록·비교를 거쳐 결론까지 가는 순서예요.</p>
+    </div>
+    <svg viewBox="0 0 1180 420" role="img" aria-labelledby="flow-title flow-desc">
+      <title id="flow-title">자동 매매 판단 계획의 데이터·판단·기록·비교·결론 흐름</title>
+      <desc id="flow-desc">과거 데이터로 동작을 확인하고, 오늘 이후 토스 Open API 실시간 데이터로 가상 매매를 시작해요. AI가 신호와 이유를 내면 결과를 기록하고 ‘그냥 보유’와 비교한 뒤, 최종 결론을 내려요.</desc>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#173f5f"></path>
+        </marker>
+      </defs>
+
+      <rect x="20" y="40" width="210" height="130" rx="3" fill="#fbf9f3" stroke="#173f5f" stroke-width="1.6"></rect>
+      <text x="125" y="82" text-anchor="middle" font-size="21" font-weight="800" fill="#17202a">데이터</text>
+      <text x="125" y="108" text-anchor="middle" font-size="13" fill="#5d6570">과거 데이터(동작 확인)</text>
+      <text x="125" y="130" text-anchor="middle" font-size="13" fill="#5d6570">오늘 이후 실시간 데이터</text>
+      <text x="125" y="152" text-anchor="middle" font-size="12.5" fill="#5d6570">한국 주식 · 1,000만원</text>
+
+      <rect x="320" y="40" width="210" height="130" rx="3" fill="#fbf9f3" stroke="#173f5f" stroke-width="1.6"></rect>
+      <text x="425" y="82" text-anchor="middle" font-size="21" font-weight="800" fill="#17202a">AI 판단</text>
+      <text x="425" y="108" text-anchor="middle" font-size="13" fill="#5d6570">신호: 사기/팔기/보유</text>
+      <text x="425" y="130" text-anchor="middle" font-size="13" fill="#5d6570">쉬운 말 이유 한두 줄</text>
+      <text x="425" y="152" text-anchor="middle" font-size="12.5" fill="#5d6570">같은 입력이면 같은 신호</text>
+
+      <rect x="620" y="40" width="210" height="130" rx="3" fill="#fbf9f3" stroke="#173f5f" stroke-width="1.6"></rect>
+      <text x="725" y="82" text-anchor="middle" font-size="21" font-weight="800" fill="#17202a">기록·비교</text>
+      <text x="725" y="108" text-anchor="middle" font-size="13" fill="#5d6570">신호·이유·결과 기록</text>
+      <text x="725" y="130" text-anchor="middle" font-size="13" fill="#5d6570">‘그냥 보유’와 비교</text>
+      <text x="725" y="152" text-anchor="middle" font-size="12.5" fill="#5d6570">결측·이상 데이터도 확인</text>
+
+      <rect x="920" y="40" width="210" height="130" rx="3" fill="#173f5f" stroke="#173f5f" stroke-width="1.6"></rect>
+      <text x="1025" y="82" text-anchor="middle" font-size="21" font-weight="800" fill="#fbf9f3">결론</text>
+      <text x="1025" y="108" text-anchor="middle" font-size="13" fill="#d7dee4">맡겨볼 만하다</text>
+      <text x="1025" y="130" text-anchor="middle" font-size="13" fill="#d7dee4">더 확인하자</text>
+      <text x="1025" y="152" text-anchor="middle" font-size="12.5" fill="#d7dee4">맡기지 말자</text>
+
+      <path d="M 234 105 H 314" stroke="#173f5f" stroke-width="1.8" marker-end="url(#arrow)"></path>
+      <path d="M 534 105 H 614" stroke="#173f5f" stroke-width="1.8" marker-end="url(#arrow)"></path>
+      <path d="M 834 105 H 914" stroke="#173f5f" stroke-width="1.8" marker-end="url(#arrow)"></path>
+
+      <rect x="20" y="238" width="420" height="92" rx="3" fill="#e9e8e2" stroke="#6b7078" stroke-width="1.4"></rect>
+      <text x="230" y="276" text-anchor="middle" font-size="15" font-weight="800" fill="#4b4f56">가상 매매로만 확인</text>
+      <text x="230" y="300" text-anchor="middle" font-size="12.5" fill="#5d6570">실제 주문·실제 자금은 0원이에요.</text>
+
+      <rect x="470" y="238" width="690" height="92" rx="3" fill="#f6e6df" stroke="#a8432c" stroke-width="1.4"></rect>
+      <text x="815" y="276" text-anchor="middle" font-size="15" font-weight="800" fill="#a8432c">이상 데이터에도 멈추지 않기</text>
+      <text x="815" y="300" text-anchor="middle" font-size="12.5" fill="#5d6570">결측·이상 상황이면 이유와 다음 행동을 보여줘요.</text>
+
+      <text x="20" y="384" font-size="12.5" fill="#5d6570">신호·이유·결과를 한 줄씩 쌓아 두고, ‘그냥 보유’와 비교해요.</text>
+    </svg>
+    <figcaption><strong>도식:</strong> 데이터 → AI 판단 → 기록·비교 → 결론의 흐름과, 가상 매매 전용이라는 점, 이상 데이터에도 멈추지 않아야 한다는 점이에요.</figcaption>
+  </figure>
+
+  <section class="grid" aria-label="기본 계획">
+    <article>
+      <div class="card-head"><span class="no">01</span><h3>사용자</h3></div>
+      <p class="who">이서윤</p>
+      <p class="role">Android 앱 개발자 · 경력 1.5년차</p>
+      <p>주식을 잘 모르는 상태에서, AI 판단의 신뢰성과 위험을 직접 확인해요.</p>
+      <p>웹 화면에서 결과를 보고 기록으로 남겨요.</p>
+    </article>
+
+    <article>
+      <div class="card-head"><span class="no">02</span><h3>목적</h3></div>
+      <p>AI 판단에 매매를 맡겨도 되는지, 돈을 걸지 않고 확인하는 거예요.</p>
+      <p>수익이 아니라, 제가 그 판단을 이해하고 검증할 수 있는지가 기준이에요.</p>
+    </article>
+
+    <article>
+      <div class="card-head"><span class="no">03</span><h3>입력</h3></div>
+      <p><strong>공개 가격 데이터</strong>(종가·거래량)로 동작을 확인해요.</p>
+      <ul>
+        <li>과거 데이터는 동작 확인용</li>
+        <li>평가는 오늘 이후 토스 Open API 실시간 데이터부터</li>
+        <li>한국 주식만, 가상 자금 1,000만원</li>
+        <li>실제 주문·계좌는 쓰지 않아요</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="card-head"><span class="no">04</span><h3>출력</h3></div>
+      <p><strong>신호 1개</strong>(사기/팔기/보유) <strong>+ 쉬운 이유 한두 줄</strong></p>
+      <ul>
+        <li>그 뒤 실제 결과를 한 줄씩 기록</li>
+        <li>‘그냥 보유’와 비교</li>
+        <li>마지막에 결론(맡겨볼 만하다/더 확인/맡기지 말자)</li>
+        <li>웹 화면, 모바일에서 보기 편한 UI</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="grid" aria-label="판단과 기록">
+    <article class="wide">
+      <div class="card-head"><span class="no">05</span><h3>판단과 기록</h3></div>
+      <div class="signal-band">
+        <div>
+          <table>
+            <caption>AI가 신호와 이유를 내고, 그 뒤 결과를 기록해 ‘그냥 보유’와 비교해요.</caption>
+            <thead>
+              <tr><th scope="col">단계</th><th scope="col">확인할 것</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">판단</th><td>신호(사기/팔기/보유) 하나와 쉬운 말 이유 한두 줄을 받아요.</td></tr>
+              <tr><th scope="row">기록</th><td>신호·이유·그 뒤 결과를 한 줄씩 쌓아 둬요.</td></tr>
+              <tr><th scope="row">비교</th><td>‘그냥 보유’와 비교해 더 나았는지, 같았는지, 나빴는지 봐요.</td></tr>
+              <tr><th scope="row">재현</th><td>같은 입력에는 같은 신호가 나오는지 확인해요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="side-note">
+          <h4>같이 볼 것</h4>
+          <p>데이터가 비거나 이상해도 멈추지 않고, 이유와 다음 행동을 보여줘요.</p>
+          <p>AI 근거와 원칙으로 판단하되, 모델·프롬프트의 세부 조건은 Day 3에 정해요.</p>
+        </aside>
+      </div>
+    </article>
+  </section>
+
+  <section class="grid three" aria-label="제약조건과 확인 기준">
+    <article>
+      <div class="card-head"><span class="no">06</span><h3>제약조건</h3></div>
+      <ul class="chips">
+        <li>실제 자금 0원 (가상 자금 1,000만원)</li>
+        <li>실제 주문·실계좌 주문 없음</li>
+        <li>토스 Open API는 데이터 조회·가상 매매까지만</li>
+        <li>과거 기록은 동작 확인용</li>
+        <li>평가는 오늘 이후 데이터부터</li>
+        <li>웹, 모바일에서 보기 편한 UI</li>
+        <li>한국 주식만</li>
+        <li>이번 주 안에 동작 확인, 평가는 첫 정상 실행 다음 거래일 시가부터 3개월</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="card-head"><span class="no">07</span><h3>성공 기준</h3></div>
+      <p>수익이 아니라, 제가 이해하고 확인할 수 있는지를 봐요.</p>
+      <ul>
+        <li>신호와 이유를 제가 쉬운 말로 다시 설명할 수 있어요.</li>
+        <li>가상 결과가 ‘그냥 보유’보다 낫거나 최소한 크게 나쁘지 않아요.</li>
+        <li>데이터가 비거나 이상해도 멈추지 않고 이유와 다음 행동을 보여줘요.</li>
+        <li>같은 입력에는 같은 신호가 나와요.</li>
+        <li>마지막에 근거와 함께 결론을 내려요.</li>
+      </ul>
+      <p style="margin-top:14px;">실제 수익·실제 주문은 성공 기준으로 삼지 않아요.</p>
+    </article>
+
+    <article>
+      <div class="card-head"><span class="no">08</span><h3>제외 범위</h3></div>
+      <ul class="chips">
+        <li>실제 계좌 연동·실주문·실제 자금</li>
+        <li>과거 기록의 성과 평가</li>
+        <li>여러 종목 포트폴리오</li>
+        <li>레버리지·공매도</li>
+        <li>자동 주문 실행</li>
+        <li>뉴스·재무제표 같은 추가 자료</li>
+      </ul>
+      <p style="margin-top:14px;">토스 Open API도 데이터 조회와 가상 매매까지만 써요.</p>
+    </article>
+  </section>
+
+  <section class="grid" aria-label="매매 규칙 v1">
+    <article class="wide">
+      <div class="card-head"><span class="no">09</span><h3>매매 규칙 v1</h3></div>
+      <table>
+        <caption>실행·비용·한도·손절·AI 판단·비교 기준이에요.</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">규칙</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">종목</th><td>네이버(035420) 하나</td></tr>
+          <tr><th scope="row">가상 자금</th><td>1,000만원</td></tr>
+          <tr><th scope="row">실행</th><td>하루 1회 장 마감 후 자동 판단, 다음 거래일 시가로 가상 체결</td></tr>
+          <tr><th scope="row">비용</th><td>수수료 0.015%(매수·매도 각각), 매도 세금 0.20%</td></tr>
+          <tr><th scope="row">한도</th><td>네이버는 자산의 40%까지, 현금은 10% 이상 유지</td></tr>
+          <tr><th scope="row">손절</th><td>산 가격보다 10% 하락하면 전량 매도, 5거래일 재매수 금지</td></tr>
+          <tr><th scope="row">주의</th><td>자산 850만원 이하면 매수 한도 20%로 축소</td></tr>
+          <tr><th scope="row">정지</th><td>자산 750만원 이하면 전량 매도 후 봇 정지</td></tr>
+          <tr><th scope="row">AI 판단 근거</th><td>20일·60일 평균, 최근 5일 상승률, 거래량, 보유 상황</td></tr>
+          <tr><th scope="row">AI 원칙</th><td>근거 2개 이상이 같은 방향일 때만 매매, 엇갈리면 보유</td></tr>
+          <tr><th scope="row">비교 대상</th><td>첫날 같은 날 같은 시가에 네이버를 40%만 사서 그냥 보유, 같은 수수료 적용</td></tr>
+          <tr><th scope="row">신호 방식</th><td>AI 판단 + 코드가 한도·손절을 강제</td></tr>
+          <tr><th scope="row">모델</th><td>모델 이름과 버전을 기록</td></tr>
+          <tr><th scope="row">출력 형식</th><td>JSON(신호, 수량, 근거 번호, 이유 한 줄, 틀렸다고 볼 조건)</td></tr>
+          <tr><th scope="row">평가 기간</th><td>첫 정상 실행 다음 거래일 시가부터 3개월</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </section>
+
+  <footer class="footer">
+    <p>draft.md와 agents-memo.txt의 내용을 바탕으로 정리했어요.</p>
+    <p>실제 주문·실제 자금 없는 계획이에요.</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="solar-report">
+<title>자동 주식 매매 봇 프로젝트 — 발표 준비</title>
+<style>
+:root { --ink: #1f2937; --muted: #667085; --line: #e4e7ec; --soft: #f6f7f9; --accent: #2f5fd0; --accent-soft: #eef3fd; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--soft); color: var(--ink); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.page { max-width: 860px; margin: 28px auto; padding: 48px 56px 56px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.report-head { padding-bottom: 18px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.report-head p { margin: 8px 0 0; color: #344054; }
+h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.3; letter-spacing: -0.01em; }
+h2 { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
+h3 { margin: 26px 0 8px; font-size: 17px; line-height: 1.45; }
+h4, h5, h6 { margin: 20px 0 6px; font-size: 15.5px; color: #344054; }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 1.4em; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--soft); font: 0.9em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { margin: 14px 0; padding: 14px 16px; border-radius: 8px; background: #111827; color: #f3f4f6; overflow-x: auto; }
+pre code { padding: 0; background: none; color: inherit; font-size: 13.5px; white-space: pre; overflow-wrap: normal; word-break: normal; }
+img { max-width: 100%; height: auto; }
+.table-wrap { margin: 14px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--soft); font-weight: 700; border-bottom: 1px solid #cfd4dc; }
+tbody tr:last-child td { border-bottom: 0; }
+table.dense { font-size: 13.5px; }
+table.dense th, table.dense td { padding: 8px 9px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+.long { min-width: 16em; }
+td:not(.nw):not(.long) { min-width: 8em; }
+.note { margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+.note p { margin: 4px 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.kpi-label { color: var(--muted); font-size: 13px; }
+.kpi-value { margin-top: 2px; font-size: 23px; font-weight: 700; line-height: 1.35; }
+.kpi-long { font-size: 18px; }
+.kpi-note { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.chart { margin: 18px 0; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.chart figcaption { margin-bottom: 8px; font-size: 14.5px; font-weight: 700; }
+.chart svg { display: block; width: 100%; height: auto; }
+.toc { margin: 16px 0; padding: 12px 18px; border-radius: 8px; background: var(--soft); }
+.toc ul { margin: 0; padding-left: 0; list-style: none; }
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page { margin: 0; padding: 26px 18px 34px; border: 0; border-radius: 0; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; margin-top: 32px; }
+}
+@page { size: A4; margin: 18mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .page { max-width: none; margin: 0; padding: 0; border: 0; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  tr, figure, .chart, .kpi, .note, pre, img { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 9.5pt; }
+  .nw { white-space: normal; }
+  .long, td:not(.nw):not(.long) { min-width: 0; }
+  pre { white-space: pre-wrap; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="report-head"><h1 id="s1">자동 주식 매매 봇 프로젝트 — 발표 준비</h1><p>2026-12-28 기준 · 가상 시뮬레이션 · 실제 주문과 실제 자금 없음</p><p>이 프로젝트는 실제 자금과 주문 없이 AI(지금은 규칙 기반 엔진)의 매매 판단을 이해하고 검증할 수 있는지 확인하는 자동 주식 매매 봇이에요. Day 2~4에서 계획, 공개 데이터 동작 확인, 토스 연동, 데이트레이딩 v2.2 전환과 첫 가상 체결 시뮬레이션까지 마쳤어요. 오늘 12/28에는 10개 종목의 1분봉으로 09:00~15:10 전체 실행을 돌려 6매수/6매도, 5종목 진입, -254,764.40원(-0.2548%)을 기록했어요. 모든 수치는 가상 시뮬레이션이며 성과 평가가 아니고, 3개월 평가는 아직 시작 전이에요.</p></header><section><h2 id="s2">1. 프로젝트 한 줄과 목표</h2><h3 id="s3">한 줄 정의</h3><ul><li>과제: 자동 주식 매매 봇</li><li>사용자: 이서윤, Android 앱 개발자(경력 1.5년차), 주식은 잘 모르는 상태</li><li>목적: 실제 자금과 실제 주문 없이, AI의 판단을 이해하고 검증할 수 있는지 확인하는 것</li></ul><h3 id="s4">목표와 성공 기준</h3><ul><li>목적이 수익이 아니라, 신호와 이유를 쉬운 말로 다시 설명하고 검증할 수 있는지 확인하는 것이에요.</li><li>성공 기준은 신호와 이유를 설명할 수 있고, 가상 결과가 &#x27;그냥 보유&#x27;보다 낫거나 최소한 크게 나쁘지 않으며, 데이터가 비거나 이상해도 이유와 다음 행동을 보여 주고, 같은 입력에 같은 신호가 나오며, 마지막에 근거와 함께 결론을 내리는 것이에요.</li><li>실제 수익이나 실제 주문은 성공 기준이 아니에요.</li></ul><h3 id="s5">범위와 제외</h3><ul><li>범위: 한국 주식만, 가상 자금 1,000만원, 모바일에서 읽기 편한 웹 한 화면, 과거 기록은 동작 확인용, 평가는 첫 정상 실행 다음 거래일 시가부터 3개월이에요.</li><li>제외: 실제 계좌 연결·실주문·실제 자금, 과거 기록의 성과 평가, 여러 종목 포트폴리오, 레버리지·공매도, 자동 주문 실행, 뉴스·재무제표 같은 추가 자료예요.</li></ul><h3 id="s6">AI 연결 상태 (발표에서 중요한 부분)</h3><ul><li>지금 v2.2 엔진은 규칙 기반이고, AI 매수/보류 판단을 끼울 수 있는 <code>gate</code> 함수만 있어요. AI 모델 연결은 아직 없어요.</li><li>v1은 &quot;AI 판단 + 코드가 한도·손절을 강제&quot;를 규칙으로 구현했고, 실제 LLM 호출은 없어요.</li><li>그래서 발표에서는 &quot;AI가 알아서 매매한다&quot;보다 &quot;규칙 기반 엔진이 신호를 만들고, AI는 나중에 연결할 구조&quot;라고 설명하는 게 정확해요.</li></ul></section><section><h2 id="s7">2. 진행 타임라인</h2><div class="table-wrap"><table><thead><tr><th class="nw">Day</th><th class="nw">날짜</th><th class="nw">내용</th><th class="nw">상태</th></tr></thead><tbody><tr><td class="nw">Day 2</td><td class="nw">2026-12-22</td><td class="long">draft.md와 topic.html에 계획 정리, 토스 API 키·고정 IP 설정, 1d 245봉 조회</td><td class="nw">완료</td></tr><tr><td class="nw">Day 3</td><td class="nw">2026-12-23</td><td class="long">공개 일봉 계산과 첫 판단: NAVER 12/18 판단 → 12/21 실행, 삼성전자 12/22 판단 → 12/23 실행. &#x27;팔기&#x27; 신호와 매도 실행, 규칙 5종 통과</td><td class="nw">완료</td></tr><tr><td class="nw">Day 4</td><td class="nw">2026-12-24</td><td class="long">토스 실데이터 연동(1d 245봉, 현재가 159,200원), 12/22 → 12/23 확인. v2.2 전환, 룰 테스트 10/10. 12/24 하루 시뮬레이션</td><td class="nw">완료</td></tr><tr><td class="nw">Day 5</td><td class="nw">2026-12-28 (오늘)</td><td class="long">10종목 1분봉 09:00~15:10 전체 실행: 6매수/6매도, 5종목 진입, -254,764.40원. 웹·GitHub·발표 준비</td><td>실행 완료 / 발표 준비 예정</td></tr><tr><td class="nw">Day 6</td><td class="nw">2026-12-29</td><td class="nw">발표와 질의응답</td><td class="nw">예정</td></tr></tbody></table></div><h3 id="s8">오늘의 위치</h3><ul><li>오늘은 Day 5예요. 12/25는 장이 열리지 않아 일정을 앞당겼어요.</li><li>index.html 현황판은 2026-12-24 기준이라 12/28 실행은 아직 반영되지 않았어요. 오늘 데이터는 output/live_2026-12-28.json에 있어요.</li></ul></section><section><h2 id="s9">3. 구조, 규칙, 데이터</h2><h3 id="s10">시스템 흐름</h3><figure class="chart"><svg viewBox="0 0 640 174" role="img" aria-label="흐름도" font-size="14" font-family="inherit" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#667085"/></marker></defs><rect x="1" y="8" width="187" height="64" rx="8" fill="#eef3fd" stroke="#2f5fd0" stroke-width="1.2"/><text x="94" y="45" text-anchor="middle" fill="#1f2937">공개 데이터(1분/5분봉)</text><line x1="193" y1="40" x2="214" y2="40" stroke="#667085" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="220" y="8" width="90" height="64" rx="8" fill="#eef3fd" stroke="#2f5fd0" stroke-width="1.2"/><text x="265" y="45" text-anchor="middle" fill="#1f2937">신호 계산</text><line x1="315" y1="40" x2="336" y2="40" stroke="#667085" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="342" y="8" width="184" height="64" rx="8" fill="#eef3fd" stroke="#2f5fd0" stroke-width="1.2"/><text x="434" y="36" text-anchor="middle" fill="#1f2937">규칙/리스크(한도·손절·</text><text x="434" y="54" text-anchor="middle" fill="#1f2937">잠금)</text><path d="M434 75 V87 H46 V97" fill="none" stroke="#667085" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="1" y="102" width="90" height="64" rx="8" fill="#eef3fd" stroke="#2f5fd0" stroke-width="1.2"/><text x="46" y="139" text-anchor="middle" fill="#1f2937">가상 체결</text><line x1="96" y1="134" x2="117" y2="134" stroke="#667085" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="123" y="102" width="126" height="64" rx="8" fill="#eef3fd" stroke="#2f5fd0" stroke-width="1.2"/><text x="186" y="139" text-anchor="middle" fill="#1f2937">자산/손익 기록</text><line x1="254" y1="134" x2="275" y2="134" stroke="#667085" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="281" y="102" width="142" height="64" rx="8" fill="#eef3fd" stroke="#2f5fd0" stroke-width="1.2"/><text x="353" y="139" text-anchor="middle" fill="#1f2937">&#x27;그냥 보유&#x27; 비교</text><line x1="429" y1="134" x2="450" y2="134" stroke="#667085" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="456" y="102" width="82" height="64" rx="8" fill="#eef3fd" stroke="#2f5fd0" stroke-width="1.2"/><text x="497" y="139" text-anchor="middle" fill="#1f2937">결론</text></svg></figure><h3 id="s11">v1 일봉 규칙 (NAVER)</h3><div class="table-wrap"><table><thead><tr><th class="nw">항목</th><th class="nw">내용</th></tr></thead><tbody><tr><td class="nw">종목/자금</td><td>NAVER(035420) 1종목, 가상 1,000만원</td></tr><tr><td class="nw">실행</td><td>하루 1회 장 마감 후 판단, 다음 거래일 시가로 가상 체결</td></tr><tr><td class="nw">비용</td><td>수수료 0.015%(매수·매도 각각), 매도 세금 0.20%</td></tr><tr><td class="nw">한도/손절</td><td class="long">자산의 40%까지, 현금 10% 이상 유지; -10% 손절 후 5거래일 재매수 금지</td></tr><tr><td class="nw">축소/정지</td><td class="long">자산 850만원 이하면 20% 한도; 750만원 이하면 전량 매도 후 정지</td></tr><tr><td class="nw">AI 근거</td><td>20일/60일 평균, 5일 상승률, 거래량, 보유 상황</td></tr><tr><td class="nw">원칙</td><td>근거 2개 이상이 같은 방향일 때만 매매, 엇갈리면 보유</td></tr><tr><td class="nw">비교</td><td class="long">첫날 같은 날 같은 시가에 40% 매수 후 보유(같은 매수 수수료)</td></tr><tr><td class="nw">출력/평가</td><td class="long">JSON(신호, 수량, 근거 번호, 이유, 틀렸다고 볼 조건); 첫 정상 실행 다음 거래일 시가부터 3개월</td></tr></tbody></table></div><h3 id="s12">v2.2 데이트레이딩 규칙</h3><div class="table-wrap"><table><thead><tr><th class="nw">항목</th><th class="nw">내용</th></tr></thead><tbody><tr><td class="nw">종목/자금</td><td>10종목, 종목별 가상 1,000만원(합계 1억)</td></tr><tr><td class="nw">시간/봉</td><td>09:00~15:10, 1분봉/5분봉</td></tr><tr><td class="nw">판단</td><td>첫 10:45, 마지막 14:55; 15:10 전량 청산</td></tr><tr><td class="nw">진입 조건</td><td class="long">보유 없음, 5분봉 종가 &gt; 당일 VWAP, 최근 5개 평균 &gt; 최근 20개 평균, 거래량 ≥ 이전 20개 평균의 1.5배</td></tr><tr><td class="nw">리스크</td><td class="long">손절 -1%, 익절 +1.5%; 같은 봉에서 둘 다 닿으면 손절; 다음 봉 시가 체결; 손절 후 30분 재진입 금지; 하루 최대 3회 진입; 일일 -1% 신규 매수 잠금</td></tr><tr><td class="nw">한도/정지</td><td class="long">자산 850만원 이하 20% 한도; 750만원 이하 전량 매도 후 정지; 현금 10% 이상</td></tr><tr><td class="nw">비용/체결</td><td class="long">수수료 0.015% 각각, 매도 세금 0.20%, 슬리피지 0.065%, 100원 틱</td></tr><tr><td class="nw">데이터 이상</td><td class="long">1분봉 누락 시 신규 매수 중단; 백필돼도 당일 신규 매수 중단 유지; 미복구 갭은 &#x27;미청산&#x27;</td></tr><tr><td class="nw">AI 연결</td><td>규칙 기반 엔진 + <code>gate</code> 훅만 있음, AI 모델은 미연결</td></tr></tbody></table></div><h3 id="s13">데이터 파일</h3><div class="table-wrap"><table><thead><tr><th class="nw">파일</th><th class="nw">내용</th><th class="nw">기간/행</th></tr></thead><tbody><tr><td class="nw">data/035420.KS.csv</td><td class="nw">NAVER 공개 일봉</td><td>2025-12-22~2026-12-22, 245행</td></tr><tr><td class="nw">data/005930.KS.csv</td><td class="nw">삼성전자 공개 일봉</td><td>2025-12-23~2026-12-23, 245행</td></tr><tr><td>data/toss_035420.1d.csv</td><td class="nw">토스 일봉</td><td>2025-12-24~2026-12-24, 245행</td></tr><tr><td>output/daytrading_2026-12-24.json</td><td>12/24 v2.2 하루 시뮬레이션</td><td class="nw">10종목, 371봉/종목</td></tr><tr><td>output/live_2026-12-28.json</td><td>12/28 v2.2 장중 전체 실행</td><td class="nw">10종목, 371봉/종목</td></tr><tr><td>output/paper_trade.json</td><td>12/24 판단 → 12/28 실행 v1 페이퍼</td><td class="nw">NAVER</td></tr><tr><td class="nw">work/2-result.json</td><td>v1 NAVER 9개월 동작 확인</td><td class="nw">245행/185기록</td></tr><tr><td>work/2-result-005930.json</td><td class="nw">v1 삼성전자 동작 확인</td><td class="nw">245행/185기록</td></tr></tbody></table></div><aside class="note"><p>자료 기준 주의: output/daytrading_2026-12-24.json의 실행 시각은 2026-12-28 09:15이고, 12/24 하루 데이터를 시뮬레이션한 결과예요. 실제 주문이 아니라 가상 실행이에요. index.html의 &quot;12/24 장 마감 후 첫 가상 체결&quot; 문구와 파일 생성 시점이 달라서, 발표에서는 &quot;12/24 하루 시뮬레이션&quot;으로 설명하는 게 자료 기준으로 정확해요.</p></aside></section><section><h2 id="s14">4. 데이터 결과</h2><h3 id="s15">4.1 과거 데이터 동작 확인 (v1)</h3><ul><li>2026-03-25~2026-12-22 약 9개월, 245행/185기록이에요. 봇 9,302,838.50원, &#x27;그냥 보유&#x27; 8,906,815.45원, 차이 +396,023.05원(+4.4463%)이에요.</li><li>마지막 판단 2026-12-21 &#x27;팔기&#x27;, 보유 0주 → &#x27;매도 없음&#x27;이에요. 12/22 판단 → 12/23 실행은 삼성전자에서 21주 매도(180,600원), 자산 9,700,630.57원, &#x27;그냥 보유&#x27; 9,900,715.68원보다 200,085.11원 적어요(-2.0209%)예요.</li><li>이 9개월 수치는 동작 확인용이고 성과 평가가 아니에요. NAVER는 12/21 이후 &#x27;팔기&#x27; 신호·0주로 매도 실행이 없었고, 12/24 &#x27;팔기&#x27; → 12/28 실행도 0주라 &#x27;매도 없음&#x27;이에요.</li><li>12/24 판단(종가 158,800원) → 12/28 실행 시가 158,800원, 보유 0주예요. 가상 보유 비교(25주, 158,800원 매수, 마지막 155,100원)는 9,906,904.50원, 봇 10,000,000원, 차이 +93,095.50원(+0.9397%)이에요. 결론은 &#x27;더 확인하자&#x27;이고, 평가는 2026-12-29부터 3개월이에요.</li></ul><h3 id="s16">4.2 12/24 첫 가상 체결 시뮬레이션 (v2.2)</h3><ul><li>10종목, 종목별 1,000만원, 합계 1억원이에요. 4진입/4매도, 전량 15:10 청산이에요. 최종 99,895,785.10원, 손익 -104,214.90원(-0.1042%)이에요.</li><li>12/24는 손절이 아니라 모두 15:10 청산이었어요. 6종목은 무거래로 1,000만원을 유지했어요.</li></ul><div class="table-wrap"><table><thead><tr><th class="nw">종목</th><th class="num nw">진입/청산</th><th class="nw">체결 내용</th><th class="num nw">최종 자산</th><th class="num nw">손익</th></tr></thead><tbody><tr><td class="nw">삼성전자(005930)</td><td class="num nw">1회</td><td class="long">14:25 매수 21주 @184,700 → 15:10 매도 21주 @184,300 (15:10 청산)</td><td class="num nw">9,982,697.05원</td><td class="num nw">-17,302.95원</td></tr><tr><td class="nw">SK하이닉스(000660)</td><td class="num nw">1회</td><td class="long">14:25 매수 3주 @1,190,800 → 15:10 매도 3주 @1,179,700 (15:10 청산)</td><td class="num nw">9,958,555.07원</td><td class="num nw">-41,444.93원</td></tr><tr><td class="nw">KB금융(105560)</td><td class="num nw">1회</td><td class="long">12:20 매수 27주 @144,300 → 15:10 매도 27주 @144,100 (15:10 청산)</td><td class="num nw">9,985,650.58원</td><td class="num nw">-14,349.42원</td></tr><tr><td class="nw">LG생활건강(051900)</td><td class="num nw">1회</td><td class="long">13:35 매수 16주 @238,200 → 15:10 매도 16주 @236,800 (15:10 청산)</td><td class="num nw">9,968,882.40원</td><td class="num nw">-31,117.60원</td></tr><tr><td class="nw">나머지 6종목</td><td class="num nw">0회</td><td class="nw">무거래</td><td class="num nw">10,000,000.00원</td><td class="num nw">0원</td></tr></tbody></table></div><h3 id="s17">4.3 12/28 오늘 장중 전체 실행 (v2.2)</h3><ul><li>10종목, 종목별 1,000만원, 합계 1억원이에요. 371/371봉(09:00~15:10), 누락 0, 오류 0, 미청산 0, 정지 0이에요.</li><li>6매수/6매도, 5종목 진입(삼성화재는 2회), 5종목 손절 + 1회 15:10 청산이에요. 최종 99,745,235.60원, 손익 -254,764.40원(-0.2548%)이에요.</li></ul><div class="kpis"><div class="kpi"><div class="kpi-label">12/28 최종 자산</div><div class="kpi-value kpi-long">99,745,235.60원</div><div class="kpi-note">시작 100,000,000원</div></div><div class="kpi"><div class="kpi-label">12/28 손익</div><div class="kpi-value kpi-long">-254,764.40원</div><div class="kpi-note">-0.2548%</div></div><div class="kpi"><div class="kpi-label">12/28 체결</div><div class="kpi-value kpi-long">매수 6 / 매도 6</div><div class="kpi-note">5종목 진입</div></div><div class="kpi"><div class="kpi-label">데이터/위험</div><div class="kpi-value kpi-long">오류 0, 미청산 0, 정지 0</div><div class="kpi-note">371/371봉/종목</div></div></div><div class="table-wrap"><table><thead><tr><th class="nw">종목</th><th class="num nw">진입/청산</th><th class="nw">체결 내용</th><th class="num nw">최종 자산</th><th class="num nw">손익</th></tr></thead><tbody><tr><td class="nw">삼성전자(005930)</td><td class="num nw">1회</td><td class="long">12:50 매수 21주 @181,900 → 14:16 매도 21주 @180,000 (손절)</td><td class="num nw">9,951,400.02원</td><td class="num nw">-48,599.98원</td></tr><tr><td class="nw">SK하이닉스(000660)</td><td class="num nw">0회</td><td class="nw">무거래</td><td class="num nw">10,000,000.00원</td><td class="num nw">0원</td></tr><tr><td class="nw">현대자동차(005380)</td><td class="num nw">1회</td><td class="long">12:50 매수 12주 @314,700 → 13:41 매도 12주 @311,800 (손절)</td><td class="num nw">9,956,589.10원</td><td class="num nw">-43,410.90원</td></tr><tr><td class="nw">LG화학(051910)</td><td class="num nw">1회</td><td class="long">11:45 매수 14주 @273,200 → 12:28 매도 14주 @269,800 (손절)</td><td class="num nw">9,943,705.30원</td><td class="num nw">-56,294.70원</td></tr><tr><td class="nw">KB금융(105560)</td><td class="num nw">0회</td><td class="nw">무거래</td><td class="num nw">10,000,000.00원</td><td class="num nw">0원</td></tr><tr><td class="nw">NAVER(035420)</td><td class="num nw">0회</td><td class="nw">무거래</td><td class="num nw">10,000,000.00원</td><td class="num nw">0원</td></tr><tr><td class="nw">삼성SDI(006400)</td><td class="num nw">0회</td><td class="nw">무거래</td><td class="num nw">10,000,000.00원</td><td class="num nw">0원</td></tr><tr><td class="nw">현대모비스(012330)</td><td class="num nw">0회</td><td class="nw">무거래</td><td class="num nw">10,000,000.00원</td><td class="num nw">0원</td></tr><tr><td class="nw">삼성화재(000810)</td><td class="num nw">2회</td><td class="long">11:20 매수 6주 @604,400 → 13:37 매도 6주 @599,600 (손절); 14:40 매수 6주 @603,400 → 15:10 매도 6주 @601,600 (15:10 청산)</td><td class="num nw">9,943,817.50원</td><td class="num nw">-56,182.50원</td></tr><tr><td class="nw">LG생활건강(051900)</td><td class="num nw">1회</td><td class="long">11:25 매수 16주 @238,200 → 12:53 매도 16주 @235,600 (손절)</td><td class="num nw">9,949,723.68원</td><td class="num nw">-50,276.32원</td></tr></tbody></table></div><figure class="chart"><figcaption>12/28 종목별 손익</figcaption><svg viewBox="0 0 640 362" role="img" aria-label="12/28 종목별 손익" font-size="14" font-family="inherit" xmlns="http://www.w3.org/2000/svg"><text x="78.2" y="31.0" text-anchor="end" fill="#1f2937">삼성전자</text><rect x="151.7" y="17.0" width="400.9" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="30.0" fill="#1f2937" font-size="13">-48,600KRW</text><text x="78.2" y="65.0" text-anchor="end" fill="#1f2937">SK하이닉스</text><rect x="552.6" y="51.0" width="1.0" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="64.0" fill="#1f2937" font-size="13">0KRW</text><text x="78.2" y="99.0" text-anchor="end" fill="#1f2937">현대자동차</text><rect x="194.5" y="85.0" width="358.1" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="98.0" fill="#1f2937" font-size="13">-43,411KRW</text><text x="78.2" y="133.0" text-anchor="end" fill="#1f2937">LG화학</text><rect x="88.2" y="119.0" width="464.4" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="132.0" fill="#1f2937" font-size="13">-56,295KRW</text><text x="78.2" y="167.0" text-anchor="end" fill="#1f2937">KB금융</text><rect x="552.6" y="153.0" width="1.0" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="166.0" fill="#1f2937" font-size="13">0KRW</text><text x="78.2" y="201.0" text-anchor="end" fill="#1f2937">NAVER</text><rect x="552.6" y="187.0" width="1.0" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="200.0" fill="#1f2937" font-size="13">0KRW</text><text x="78.2" y="235.0" text-anchor="end" fill="#1f2937">삼성SDI</text><rect x="552.6" y="221.0" width="1.0" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="234.0" fill="#1f2937" font-size="13">0KRW</text><text x="78.2" y="269.0" text-anchor="end" fill="#1f2937">현대모비스</text><rect x="552.6" y="255.0" width="1.0" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="268.0" fill="#1f2937" font-size="13">0KRW</text><text x="78.2" y="303.0" text-anchor="end" fill="#1f2937">삼성화재</text><rect x="89.2" y="289.0" width="463.4" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="302.0" fill="#1f2937" font-size="13">-56,183KRW</text><text x="78.2" y="337.0" text-anchor="end" fill="#1f2937">LG생활건강</text><rect x="137.9" y="323.0" width="414.7" height="18" rx="2" fill="#2f5fd0"/><text x="558.6" y="336.0" fill="#1f2937" font-size="13">-50,276KRW</text><line x1="552.6" y1="10" x2="552.6" y2="354" stroke="#1f2937" stroke-width="1"/></svg></figure><h3 id="s18">4.4 오늘 장중 실행 흐름</h3><ul><li>15:11:29 전체 실행 파일 기준이에요. 14:46 부분 실행(-244,603.76원) 대비 신규 체결 1건(삼성화재 15:10 청산, -10,160.64원)이 추가된 결과예요. &quot;신규 체결 1건&quot;만 보면 하루 전체를 오해할 수 있으니, 발표에는 전체 6매수/6매도 결과를 쓰는 게 좋아요.</li></ul><div class="table-wrap"><table><thead><tr><th class="nw">기준 시각</th><th class="nw">부분 실행</th><th class="nw">매수/매도</th><th class="num nw">손익</th></tr></thead><tbody><tr><td class="nw">09:20</td><td class="nw">예</td><td class="nw">0/0</td><td class="num nw">0원</td></tr><tr><td class="nw">11:45</td><td class="nw">예</td><td class="nw">3/0</td><td class="num nw">-12,089.36원</td></tr><tr><td class="nw">12:45</td><td class="nw">예</td><td class="nw">3/1</td><td class="num nw">-111,010.34원</td></tr><tr><td class="nw">13:45</td><td class="nw">예</td><td class="nw">5/4</td><td class="num nw">-210,733.70원</td></tr><tr><td class="nw">14:45</td><td class="nw">예</td><td class="nw">6/5</td><td class="num nw">-244,603.76원</td></tr><tr><td class="nw">15:10</td><td class="nw">아니요</td><td class="nw">6/6</td><td class="num nw">-254,764.40원</td></tr></tbody></table></div><h3 id="s19">4.5 12/28 v1 페이퍼 트레이드</h3><ul><li>12/24 판단 &#x27;팔기&#x27;(종가 158,800원) → 12/28 실행 시가 158,800원, 보유 0주 → &#x27;매도 없음&#x27;이에요.</li><li>가상 보유 비교는 +93,095.50원(+0.9397%)이고, 결론은 &#x27;더 확인하자&#x27;예요. 평가 시작은 2026-12-29, 3개월이에요.</li></ul></section><section><h2 id="s20">5. 검증과 테스트</h2><div class="table-wrap"><table><thead><tr><th class="nw">구분</th><th class="nw">내용</th><th class="nw">결과</th></tr></thead><tbody><tr><td class="nw">룰 테스트</td><td>tests/test_rule_cases.py 10개</td><td class="nw">10/10 통과</td></tr><tr><td class="nw">엔진 테스트</td><td>tests/test_v2_engine.py 15개</td><td class="nw">15/15 통과</td></tr><tr><td class="nw">12/24 데이터</td><td>10종목 371/371봉, 누락 0</td><td class="nw">완료, 오류 0</td></tr><tr><td class="nw">12/28 데이터</td><td>10종목 371/371봉, 누락 0</td><td>완료, 오류 0, 미청산 0, 정지 0</td></tr><tr><td class="nw">v1 규칙</td><td>5종 규칙 확인 + 데이터 검증</td><td class="nw">통과</td></tr><tr><td class="nw">재현성</td><td>같은 입력/설정 → 같은 결과(결정적 테스트)</td><td class="nw">확인</td></tr></tbody></table></div><ul><li>12/28 실제 기록에서는 손절 5건이 발동했지만, 20% 축소와 750만원 정지는 발동하지 않았어요. 이 두 규칙은 테스트로 확인했고, 실제 기록에는 예가 없어요.</li><li>3개월 평가, 최소 50회 거래, AI/규칙 원장 비교는 아직 구현하지 않았어요.</li><li>실제 주문/실계좌/자금은 사용하지 않았어요. 토스 API는 데이터/현재가 조회에만 썼고 주문 API는 호출하지 않았어요.</li></ul><h3 id="s21">남은 한계</h3><ul><li>하루치 결과라 전략의 우열을 판단하기 어려워요. 12/28은 5종목이 모두 손절/청산으로 끝났지만, 표본이 5진입뿐이에요.</li><li>9개월 v1 비교는 NAVER가 12/21 이후 무포지션이었고, 12/22~12/23은 삼성전자 매매라 단일 전략 성과로 보기 어려워요.</li><li>12/24 결과와 12/28 결과는 가상 시뮬레이션이고, 실제 체결/가격/비용과 다를 수 있어요.</li><li>AI 연결 전이라 &quot;AI 판단 능력&quot; 검증은 아직이에요. 현재는 규칙 기반 엔진의 동작/리스크 검증이에요.</li></ul></section><section><h2 id="s22">6. 발표에서 강조할 점과 예상 질문</h2><h3 id="s23">강조할 5가지</h3><ol><li>실제 자금/주문 0원, 가상 시뮬레이션이라는 경계를 먼저 말해요.</li><li>규칙/리스크(한도, 손절, 일일 잠금, 15:10 청산)가 코드로 강제된다는 점을 보여 줘요.</li><li>12/28 데이터 품질: 10종목 371/371봉, 누락/오류 0이라는 점을 강조해요.</li><li>신호와 실행이 다를 수 있다는 점: &#x27;팔기&#x27;여도 0주면 &#x27;매도 없음&#x27;이에요.</li><li>오늘은 한 거래일이고, 3개월 평가/최소 50회 전에는 성과 결론을 내지 않는다는 점이에요.</li></ol><h3 id="s24">예상 질문과 답변</h3><div class="table-wrap"><table><thead><tr><th class="nw">질문</th><th class="nw">답변</th></tr></thead><tbody><tr><td class="nw">AI가 실제로 매매하나요?</td><td class="long">지금은 규칙 기반 엔진이고, AI 모델은 아직 연결 전이에요. <code>gate</code> 훅으로 나중에 끼울 수 있게 해 뒀어요.</td></tr><tr><td>왜 오늘 모든 매매가 손해였나요?</td><td class="long">5종목 진입 중 5건이 손절, 1건이 15:10 청산이었어요. 하루/5진입 표본이라 전략 성과 판정 근거는 아니에요.</td></tr><tr><td>9개월 +4.4463%는 성과인가요?</td><td class="long">동작 확인용 수치예요. NAVER는 12/21 이후 무포지션이었고, 12/22~12/23은 삼성전자 매매라 단일 전략 성과로 보면 안 돼요.</td></tr><tr><td>3개월 평가는 언제 시작하나요?</td><td class="long">첫 정상 실행 다음 거래일 시가부터예요. v1 페이퍼는 12/29부터 계획이고, 3개월 평가/최소 50회는 아직 구현 전이에요.</td></tr><tr><td>실제 주문과 뭐가 다른가요?</td><td class="long">실제 주문/계좌/자금은 0원이고, 토스 API는 데이터와 현재가 조회만 했어요. 15:10 청산도 가상 체결이에요.</td></tr></tbody></table></div><h3 id="s25">발표 구성 제안</h3><div class="table-wrap"><table><thead><tr><th class="num nw">순서</th><th class="nw">슬라이드</th><th class="nw">핵심 한 줄</th></tr></thead><tbody><tr><td class="num nw">1</td><td class="nw">표지/문제</td><td>왜 실제 돈 없이 AI 판단을 확인하려 했나요?</td></tr><tr><td class="num nw">2</td><td class="nw">목표와 범위</td><td>실제 주문/자금 0원, 한국 주식, 1,000만원 가상 자금</td></tr><tr><td class="num nw">3</td><td class="nw">시스템 구조</td><td>데이터 → 신호 → 규칙/리스크 → 가상 체결 → 기록/비교</td></tr><tr><td class="num nw">4</td><td class="nw">규칙과 검증</td><td>v1 일봉 규칙과 v2.2 데이트레이딩 규칙, 테스트 25/25</td></tr><tr><td class="num nw">5</td><td class="nw">12/24 결과</td><td>4진입/4매도, 전량 15:10 청산, -104,214.90원</td></tr><tr><td class="num nw">6</td><td class="nw">12/28 오늘 결과</td><td class="long">6매수/6매도, 5종목 진입, -254,764.40원, 데이터 오류 0</td></tr><tr><td class="num nw">7</td><td class="nw">한계와 다음 단계</td><td>하루치/가상/규칙 기반, 3개월 평가/50회/AI 연결 전</td></tr><tr><td class="num nw">8</td><td class="nw">마무리</td><td>&quot;지금까지는 동작 확인이고, 성과 판정은 평가 뒤&quot;</td></tr></tbody></table></div></section><section><h2 id="s26">7. 다음 단계</h2><ul><li>3개월 평가: 첫 정상 실행 다음 거래일 시가부터, 최소 50회 거래와 AI/규칙 원장 비교를 붙여요.</li><li>발표 준비: index.html 현황판을 12/28 결과로 갱신하고, 오늘 데이터를 슬라이드 6번에 넣어요.</li><li>AI 연결: <code>gate</code> 훅에 모델을 연결하고, 규칙 기반 결과와 같은 기간/같은 비용으로 비교해요.</li><li>데이터: 1분봉 누락/백필/미청산 사례를 추가로 확인하고, 실제 수수료와 세율 적용을 확인해요.</li></ul></section>
+</main>
+<script type="text/markdown" id="report-source">
+<\!-- request: 발표준비를 해야해. 우리 프로젝트 전반적인 작업 내용과 데이터 알려줘. 오늘것까지 포함 -->
+
+# 자동 주식 매매 봇 프로젝트 — 발표 준비
+
+2026-12-28 기준 · 가상 시뮬레이션 · 실제 주문과 실제 자금 없음
+
+이 프로젝트는 실제 자금과 주문 없이 AI(지금은 규칙 기반 엔진)의 매매 판단을 이해하고 검증할 수 있는지 확인하는 자동 주식 매매 봇이에요. Day 2~4에서 계획, 공개 데이터 동작 확인, 토스 연동, 데이트레이딩 v2.2 전환과 첫 가상 체결 시뮬레이션까지 마쳤어요. 오늘 12/28에는 10개 종목의 1분봉으로 09:00~15:10 전체 실행을 돌려 6매수/6매도, 5종목 진입, -254,764.40원(-0.2548%)을 기록했어요. 모든 수치는 가상 시뮬레이션이며 성과 평가가 아니고, 3개월 평가는 아직 시작 전이에요.
+
+## 1. 프로젝트 한 줄과 목표
+
+### 한 줄 정의
+- 과제: 자동 주식 매매 봇
+- 사용자: 이서윤, Android 앱 개발자(경력 1.5년차), 주식은 잘 모르는 상태
+- 목적: 실제 자금과 실제 주문 없이, AI의 판단을 이해하고 검증할 수 있는지 확인하는 것
+
+### 목표와 성공 기준
+- 목적이 수익이 아니라, 신호와 이유를 쉬운 말로 다시 설명하고 검증할 수 있는지 확인하는 것이에요.
+- 성공 기준은 신호와 이유를 설명할 수 있고, 가상 결과가 '그냥 보유'보다 낫거나 최소한 크게 나쁘지 않으며, 데이터가 비거나 이상해도 이유와 다음 행동을 보여 주고, 같은 입력에 같은 신호가 나오며, 마지막에 근거와 함께 결론을 내리는 것이에요.
+- 실제 수익이나 실제 주문은 성공 기준이 아니에요.
+
+### 범위와 제외
+- 범위: 한국 주식만, 가상 자금 1,000만원, 모바일에서 읽기 편한 웹 한 화면, 과거 기록은 동작 확인용, 평가는 첫 정상 실행 다음 거래일 시가부터 3개월이에요.
+- 제외: 실제 계좌 연결·실주문·실제 자금, 과거 기록의 성과 평가, 여러 종목 포트폴리오, 레버리지·공매도, 자동 주문 실행, 뉴스·재무제표 같은 추가 자료예요.
+
+### AI 연결 상태 (발표에서 중요한 부분)
+- 지금 v2.2 엔진은 규칙 기반이고, AI 매수/보류 판단을 끼울 수 있는 `gate` 함수만 있어요. AI 모델 연결은 아직 없어요.
+- v1은 "AI 판단 + 코드가 한도·손절을 강제"를 규칙으로 구현했고, 실제 LLM 호출은 없어요.
+- 그래서 발표에서는 "AI가 알아서 매매한다"보다 "규칙 기반 엔진이 신호를 만들고, AI는 나중에 연결할 구조"라고 설명하는 게 정확해요.
+
+## 2. 진행 타임라인
+
+| Day | 날짜 | 내용 | 상태 |
+|---|---|---|---|
+| Day 2 | 2026-12-22 | draft.md와 topic.html에 계획 정리, 토스 API 키·고정 IP 설정, 1d 245봉 조회 | 완료 |
+| Day 3 | 2026-12-23 | 공개 일봉 계산과 첫 판단: NAVER 12/18 판단 → 12/21 실행, 삼성전자 12/22 판단 → 12/23 실행. '팔기' 신호와 매도 실행, 규칙 5종 통과 | 완료 |
+| Day 4 | 2026-12-24 | 토스 실데이터 연동(1d 245봉, 현재가 159,200원), 12/22 → 12/23 확인. v2.2 전환, 룰 테스트 10/10. 12/24 하루 시뮬레이션 | 완료 |
+| Day 5 | 2026-12-28 (오늘) | 10종목 1분봉 09:00~15:10 전체 실행: 6매수/6매도, 5종목 진입, -254,764.40원. 웹·GitHub·발표 준비 | 실행 완료 / 발표 준비 예정 |
+| Day 6 | 2026-12-29 | 발표와 질의응답 | 예정 |
+
+### 오늘의 위치
+- 오늘은 Day 5예요. 12/25는 장이 열리지 않아 일정을 앞당겼어요.
+- index.html 현황판은 2026-12-24 기준이라 12/28 실행은 아직 반영되지 않았어요. 오늘 데이터는 output/live_2026-12-28.json에 있어요.
+
+## 3. 구조, 규칙, 데이터
+
+### 시스템 흐름
+```chart flow
+공개 데이터(1분/5분봉) → 신호 계산 → 규칙/리스크(한도·손절·잠금) → 가상 체결 → 자산/손익 기록 → '그냥 보유' 비교 → 결론
+```
+
+### v1 일봉 규칙 (NAVER)
+| 항목 | 내용 |
+|---|---|
+| 종목/자금 | NAVER(035420) 1종목, 가상 1,000만원 |
+| 실행 | 하루 1회 장 마감 후 판단, 다음 거래일 시가로 가상 체결 |
+| 비용 | 수수료 0.015%(매수·매도 각각), 매도 세금 0.20% |
+| 한도/손절 | 자산의 40%까지, 현금 10% 이상 유지; -10% 손절 후 5거래일 재매수 금지 |
+| 축소/정지 | 자산 850만원 이하면 20% 한도; 750만원 이하면 전량 매도 후 정지 |
+| AI 근거 | 20일/60일 평균, 5일 상승률, 거래량, 보유 상황 |
+| 원칙 | 근거 2개 이상이 같은 방향일 때만 매매, 엇갈리면 보유 |
+| 비교 | 첫날 같은 날 같은 시가에 40% 매수 후 보유(같은 매수 수수료) |
+| 출력/평가 | JSON(신호, 수량, 근거 번호, 이유, 틀렸다고 볼 조건); 첫 정상 실행 다음 거래일 시가부터 3개월 |
+
+### v2.2 데이트레이딩 규칙
+| 항목 | 내용 |
+|---|---|
+| 종목/자금 | 10종목, 종목별 가상 1,000만원(합계 1억) |
+| 시간/봉 | 09:00~15:10, 1분봉/5분봉 |
+| 판단 | 첫 10:45, 마지막 14:55; 15:10 전량 청산 |
+| 진입 조건 | 보유 없음, 5분봉 종가 > 당일 VWAP, 최근 5개 평균 > 최근 20개 평균, 거래량 ≥ 이전 20개 평균의 1.5배 |
+| 리스크 | 손절 -1%, 익절 +1.5%; 같은 봉에서 둘 다 닿으면 손절; 다음 봉 시가 체결; 손절 후 30분 재진입 금지; 하루 최대 3회 진입; 일일 -1% 신규 매수 잠금 |
+| 한도/정지 | 자산 850만원 이하 20% 한도; 750만원 이하 전량 매도 후 정지; 현금 10% 이상 |
+| 비용/체결 | 수수료 0.015% 각각, 매도 세금 0.20%, 슬리피지 0.065%, 100원 틱 |
+| 데이터 이상 | 1분봉 누락 시 신규 매수 중단; 백필돼도 당일 신규 매수 중단 유지; 미복구 갭은 '미청산' |
+| AI 연결 | 규칙 기반 엔진 + `gate` 훅만 있음, AI 모델은 미연결 |
+
+### 데이터 파일
+| 파일 | 내용 | 기간/행 |
+|---|---|---|
+| data/035420.KS.csv | NAVER 공개 일봉 | 2025-12-22~2026-12-22, 245행 |
+| data/005930.KS.csv | 삼성전자 공개 일봉 | 2025-12-23~2026-12-23, 245행 |
+| data/toss_035420.1d.csv | 토스 일봉 | 2025-12-24~2026-12-24, 245행 |
+| output/daytrading_2026-12-24.json | 12/24 v2.2 하루 시뮬레이션 | 10종목, 371봉/종목 |
+| output/live_2026-12-28.json | 12/28 v2.2 장중 전체 실행 | 10종목, 371봉/종목 |
+| output/paper_trade.json | 12/24 판단 → 12/28 실행 v1 페이퍼 | NAVER |
+| work/2-result.json | v1 NAVER 9개월 동작 확인 | 245행/185기록 |
+| work/2-result-005930.json | v1 삼성전자 동작 확인 | 245행/185기록 |
+
+> 자료 기준 주의: output/daytrading_2026-12-24.json의 실행 시각은 2026-12-28 09:15이고, 12/24 하루 데이터를 시뮬레이션한 결과예요. 실제 주문이 아니라 가상 실행이에요. index.html의 "12/24 장 마감 후 첫 가상 체결" 문구와 파일 생성 시점이 달라서, 발표에서는 "12/24 하루 시뮬레이션"으로 설명하는 게 자료 기준으로 정확해요.
+
+## 4. 데이터 결과
+
+### 4.1 과거 데이터 동작 확인 (v1)
+- 2026-03-25~2026-12-22 약 9개월, 245행/185기록이에요. 봇 9,302,838.50원, '그냥 보유' 8,906,815.45원, 차이 +396,023.05원(+4.4463%)이에요.
+- 마지막 판단 2026-12-21 '팔기', 보유 0주 → '매도 없음'이에요. 12/22 판단 → 12/23 실행은 삼성전자에서 21주 매도(180,600원), 자산 9,700,630.57원, '그냥 보유' 9,900,715.68원보다 200,085.11원 적어요(-2.0209%)예요.
+- 이 9개월 수치는 동작 확인용이고 성과 평가가 아니에요. NAVER는 12/21 이후 '팔기' 신호·0주로 매도 실행이 없었고, 12/24 '팔기' → 12/28 실행도 0주라 '매도 없음'이에요.
+- 12/24 판단(종가 158,800원) → 12/28 실행 시가 158,800원, 보유 0주예요. 가상 보유 비교(25주, 158,800원 매수, 마지막 155,100원)는 9,906,904.50원, 봇 10,000,000원, 차이 +93,095.50원(+0.9397%)이에요. 결론은 '더 확인하자'이고, 평가는 2026-12-29부터 3개월이에요.
+
+### 4.2 12/24 첫 가상 체결 시뮬레이션 (v2.2)
+- 10종목, 종목별 1,000만원, 합계 1억원이에요. 4진입/4매도, 전량 15:10 청산이에요. 최종 99,895,785.10원, 손익 -104,214.90원(-0.1042%)이에요.
+- 12/24는 손절이 아니라 모두 15:10 청산이었어요. 6종목은 무거래로 1,000만원을 유지했어요.
+
+| 종목 | 진입/청산 | 체결 내용 | 최종 자산 | 손익 |
+|---|---|---|---|---|
+| 삼성전자(005930) | 1회 | 14:25 매수 21주 @184,700 → 15:10 매도 21주 @184,300 (15:10 청산) | 9,982,697.05원 | -17,302.95원 |
+| SK하이닉스(000660) | 1회 | 14:25 매수 3주 @1,190,800 → 15:10 매도 3주 @1,179,700 (15:10 청산) | 9,958,555.07원 | -41,444.93원 |
+| KB금융(105560) | 1회 | 12:20 매수 27주 @144,300 → 15:10 매도 27주 @144,100 (15:10 청산) | 9,985,650.58원 | -14,349.42원 |
+| LG생활건강(051900) | 1회 | 13:35 매수 16주 @238,200 → 15:10 매도 16주 @236,800 (15:10 청산) | 9,968,882.40원 | -31,117.60원 |
+| 나머지 6종목 | 0회 | 무거래 | 10,000,000.00원 | 0원 |
+
+### 4.3 12/28 오늘 장중 전체 실행 (v2.2)
+- 10종목, 종목별 1,000만원, 합계 1억원이에요. 371/371봉(09:00~15:10), 누락 0, 오류 0, 미청산 0, 정지 0이에요.
+- 6매수/6매도, 5종목 진입(삼성화재는 2회), 5종목 손절 + 1회 15:10 청산이에요. 최종 99,745,235.60원, 손익 -254,764.40원(-0.2548%)이에요.
+
+```kpi
+| Metric | Value | Note |
+|---|---|---|
+| 12/28 최종 자산 | 99,745,235.60원 | 시작 100,000,000원 |
+| 12/28 손익 | -254,764.40원 | -0.2548% |
+| 12/28 체결 | 매수 6 / 매도 6 | 5종목 진입 |
+| 데이터/위험 | 오류 0, 미청산 0, 정지 0 | 371/371봉/종목 |
+```
+
+| 종목 | 진입/청산 | 체결 내용 | 최종 자산 | 손익 |
+|---|---|---|---|---|
+| 삼성전자(005930) | 1회 | 12:50 매수 21주 @181,900 → 14:16 매도 21주 @180,000 (손절) | 9,951,400.02원 | -48,599.98원 |
+| SK하이닉스(000660) | 0회 | 무거래 | 10,000,000.00원 | 0원 |
+| 현대자동차(005380) | 1회 | 12:50 매수 12주 @314,700 → 13:41 매도 12주 @311,800 (손절) | 9,956,589.10원 | -43,410.90원 |
+| LG화학(051910) | 1회 | 11:45 매수 14주 @273,200 → 12:28 매도 14주 @269,800 (손절) | 9,943,705.30원 | -56,294.70원 |
+| KB금융(105560) | 0회 | 무거래 | 10,000,000.00원 | 0원 |
+| NAVER(035420) | 0회 | 무거래 | 10,000,000.00원 | 0원 |
+| 삼성SDI(006400) | 0회 | 무거래 | 10,000,000.00원 | 0원 |
+| 현대모비스(012330) | 0회 | 무거래 | 10,000,000.00원 | 0원 |
+| 삼성화재(000810) | 2회 | 11:20 매수 6주 @604,400 → 13:37 매도 6주 @599,600 (손절); 14:40 매수 6주 @603,400 → 15:10 매도 6주 @601,600 (15:10 청산) | 9,943,817.50원 | -56,182.50원 |
+| LG생활건강(051900) | 1회 | 11:25 매수 16주 @238,200 → 12:53 매도 16주 @235,600 (손절) | 9,949,723.68원 | -50,276.32원 |
+
+```chart hbar
+title: 12/28 종목별 손익
+unit: KRW
+| 종목 | 손익 |
+|---|---|
+| 삼성전자 | -48600 |
+| SK하이닉스 | 0 |
+| 현대자동차 | -43411 |
+| LG화학 | -56295 |
+| KB금융 | 0 |
+| NAVER | 0 |
+| 삼성SDI | 0 |
+| 현대모비스 | 0 |
+| 삼성화재 | -56183 |
+| LG생활건강 | -50276 |
+```
+
+### 4.4 오늘 장중 실행 흐름
+- 15:11:29 전체 실행 파일 기준이에요. 14:46 부분 실행(-244,603.76원) 대비 신규 체결 1건(삼성화재 15:10 청산, -10,160.64원)이 추가된 결과예요. "신규 체결 1건"만 보면 하루 전체를 오해할 수 있으니, 발표에는 전체 6매수/6매도 결과를 쓰는 게 좋아요.
+
+| 기준 시각 | 부분 실행 | 매수/매도 | 손익 |
+|---|---|---|---|
+| 09:20 | 예 | 0/0 | 0원 |
+| 11:45 | 예 | 3/0 | -12,089.36원 |
+| 12:45 | 예 | 3/1 | -111,010.34원 |
+| 13:45 | 예 | 5/4 | -210,733.70원 |
+| 14:45 | 예 | 6/5 | -244,603.76원 |
+| 15:10 | 아니요 | 6/6 | -254,764.40원 |
+
+### 4.5 12/28 v1 페이퍼 트레이드
+- 12/24 판단 '팔기'(종가 158,800원) → 12/28 실행 시가 158,800원, 보유 0주 → '매도 없음'이에요.
+- 가상 보유 비교는 +93,095.50원(+0.9397%)이고, 결론은 '더 확인하자'예요. 평가 시작은 2026-12-29, 3개월이에요.
+
+## 5. 검증과 테스트
+
+| 구분 | 내용 | 결과 |
+|---|---|---|
+| 룰 테스트 | tests/test_rule_cases.py 10개 | 10/10 통과 |
+| 엔진 테스트 | tests/test_v2_engine.py 15개 | 15/15 통과 |
+| 12/24 데이터 | 10종목 371/371봉, 누락 0 | 완료, 오류 0 |
+| 12/28 데이터 | 10종목 371/371봉, 누락 0 | 완료, 오류 0, 미청산 0, 정지 0 |
+| v1 규칙 | 5종 규칙 확인 + 데이터 검증 | 통과 |
+| 재현성 | 같은 입력/설정 → 같은 결과(결정적 테스트) | 확인 |
+
+- 12/28 실제 기록에서는 손절 5건이 발동했지만, 20% 축소와 750만원 정지는 발동하지 않았어요. 이 두 규칙은 테스트로 확인했고, 실제 기록에는 예가 없어요.
+- 3개월 평가, 최소 50회 거래, AI/규칙 원장 비교는 아직 구현하지 않았어요.
+- 실제 주문/실계좌/자금은 사용하지 않았어요. 토스 API는 데이터/현재가 조회에만 썼고 주문 API는 호출하지 않았어요.
+
+### 남은 한계
+- 하루치 결과라 전략의 우열을 판단하기 어려워요. 12/28은 5종목이 모두 손절/청산으로 끝났지만, 표본이 5진입뿐이에요.
+- 9개월 v1 비교는 NAVER가 12/21 이후 무포지션이었고, 12/22~12/23은 삼성전자 매매라 단일 전략 성과로 보기 어려워요.
+- 12/24 결과와 12/28 결과는 가상 시뮬레이션이고, 실제 체결/가격/비용과 다를 수 있어요.
+- AI 연결 전이라 "AI 판단 능력" 검증은 아직이에요. 현재는 규칙 기반 엔진의 동작/리스크 검증이에요.
+
+## 6. 발표에서 강조할 점과 예상 질문
+
+### 강조할 5가지
+1. 실제 자금/주문 0원, 가상 시뮬레이션이라는 경계를 먼저 말해요.
+2. 규칙/리스크(한도, 손절, 일일 잠금, 15:10 청산)가 코드로 강제된다는 점을 보여 줘요.
+3. 12/28 데이터 품질: 10종목 371/371봉, 누락/오류 0이라는 점을 강조해요.
+4. 신호와 실행이 다를 수 있다는 점: '팔기'여도 0주면 '매도 없음'이에요.
+5. 오늘은 한 거래일이고, 3개월 평가/최소 50회 전에는 성과 결론을 내지 않는다는 점이에요.
+
+### 예상 질문과 답변
+| 질문 | 답변 |
+|---|---|
+| AI가 실제로 매매하나요? | 지금은 규칙 기반 엔진이고, AI 모델은 아직 연결 전이에요. `gate` 훅으로 나중에 끼울 수 있게 해 뒀어요. |
+| 왜 오늘 모든 매매가 손해였나요? | 5종목 진입 중 5건이 손절, 1건이 15:10 청산이었어요. 하루/5진입 표본이라 전략 성과 판정 근거는 아니에요. |
+| 9개월 +4.4463%는 성과인가요? | 동작 확인용 수치예요. NAVER는 12/21 이후 무포지션이었고, 12/22~12/23은 삼성전자 매매라 단일 전략 성과로 보면 안 돼요. |
+| 3개월 평가는 언제 시작하나요? | 첫 정상 실행 다음 거래일 시가부터예요. v1 페이퍼는 12/29부터 계획이고, 3개월 평가/최소 50회는 아직 구현 전이에요. |
+| 실제 주문과 뭐가 다른가요? | 실제 주문/계좌/자금은 0원이고, 토스 API는 데이터와 현재가 조회만 했어요. 15:10 청산도 가상 체결이에요. |
+
+### 발표 구성 제안
+| 순서 | 슬라이드 | 핵심 한 줄 |
+|---|---|---|
+| 1 | 표지/문제 | 왜 실제 돈 없이 AI 판단을 확인하려 했나요? |
+| 2 | 목표와 범위 | 실제 주문/자금 0원, 한국 주식, 1,000만원 가상 자금 |
+| 3 | 시스템 구조 | 데이터 → 신호 → 규칙/리스크 → 가상 체결 → 기록/비교 |
+| 4 | 규칙과 검증 | v1 일봉 규칙과 v2.2 데이트레이딩 규칙, 테스트 25/25 |
+| 5 | 12/24 결과 | 4진입/4매도, 전량 15:10 청산, -104,214.90원 |
+| 6 | 12/28 오늘 결과 | 6매수/6매도, 5종목 진입, -254,764.40원, 데이터 오류 0 |
+| 7 | 한계와 다음 단계 | 하루치/가상/규칙 기반, 3개월 평가/50회/AI 연결 전 |
+| 8 | 마무리 | "지금까지는 동작 확인이고, 성과 판정은 평가 뒤" |
+
+## 7. 다음 단계
+- 3개월 평가: 첫 정상 실행 다음 거래일 시가부터, 최소 50회 거래와 AI/규칙 원장 비교를 붙여요.
+- 발표 준비: index.html 현황판을 12/28 결과로 갱신하고, 오늘 데이터를 슬라이드 6번에 넣어요.
+- AI 연결: `gate` 훅에 모델을 연결하고, 규칙 기반 결과와 같은 기간/같은 비용으로 비교해요.
+- 데이터: 1분봉 누락/백필/미청산 사례를 추가로 확인하고, 실제 수수료와 세율 적용을 확인해요.
+</script>
+</body>
+</html>

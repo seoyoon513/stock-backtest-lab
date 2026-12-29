@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>가상 매매 학습 앱</title>
+  <link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <h1>가상 매매 학습</h1>
+          <p>실제 주문·자금 없이 규칙과 성과를 비교해 봐요.</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="화면 탭">
+        <button class="tab is-active" data-tab="test" role="tab" aria-selected="true">60일 테스트</button>
+        <button class="tab" data-tab="day" role="tab" aria-selected="false">하루 돌려보기</button>
+        <button class="tab" data-tab="live" role="tab" aria-selected="false">오늘 모의매매</button>
+      </nav>
+    </header>
+
+    <div id="loading" class="loading" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>시세 데이터를 준비하는 중이에요...</span>
+    </div>
+
+    <main>
+      <section id="tab-test" class="panel is-active" role="tabpanel" aria-labelledby="tab-test">
+        <div class="grid two">
+          <div class="card">
+            <div class="card-head">
+              <h2>규칙 고르기</h2>
+              <button id="resetRules" class="ghost" type="button">기본 규칙으로 되돌리기</button>
+            </div>
+            <p class="muted">값을 바꾸면 코치와 하던 이야기는 새로 시작해요. 잘못된 값은 기본값으로 바꿔요.</p>
+            <div id="ruleGroups"></div>
+            <div class="actions">
+              <button id="runTest" class="primary" type="button">60일 테스트하기</button>
+              <span id="testStatus" class="status" role="status"></span>
+            </div>
+          </div>
+
+          <div>
+          <div class="card coach-card">
+            <h2>AI 코치에게 피드백 받기</h2>
+            <p class="muted">AI가 앞 40일의 거래 기록을 읽고 왜 잃었는지 짚은 뒤, 가설을 세워 규칙을 고쳐요. 맞는지는 앱이 AI에게 보여주지 않은 뒤 20일로 확인해요.</p>
+            <label for="coachWish">바라는 점이 있으면 적어 주세요 (선택)</label>
+            <textarea id="coachWish" rows="2" maxlength="200" placeholder="예: 너무 자주 사고팔지 않았으면 좋겠어요"></textarea>
+            <div id="coachRounds"></div>
+            <div id="coachStatus" class="spaced" role="status"></div>
+            <button id="coachRun" class="primary spaced" type="button">지금 규칙 피드백 받기</button>
+          </div>
+          <div class="card">
+            <h2>테스트 안내</h2>
+            <ul class="facts">
+              <li>종목 10개, 종목별 1,000만원, 합계 1억원이에요.</li>
+              <li>기간은 2026-09-28~2026-12-23의 60거래일이에요. 11/19는 1분봉이 없어 빼요.</li>
+              <li>앞 40일은 규칙 선택, 뒤 20일은 확인용이에요.</li>
+              <li>결과는 실제 성과가 아니라 규칙 비교용이에요.</li>
+            </ul>
+            <div id="dataInfo" class="data-info"></div>
+          </div>
+          </div>
+        </div>
+        <div id="testResult" class="result" hidden></div>
+      </section>
+
+      <section id="tab-day" class="panel" role="tabpanel" aria-labelledby="tab-day" hidden>
+        <div class="card">
+          <h2>하루 돌려보기</h2>
+          <div class="controls">
+            <label>종목 <select id="dayStock"></select></label>
+            <label>날짜 <input type="date" id="dayDate"></label>
+            <label>규칙
+              <select id="dayRule">
+                <option value="custom">고른 규칙</option>
+                <option value="default">기본 규칙</option>
+              </select>
+            </label>
+            <button id="runDay" class="primary" type="button">하루 실행</button>
+          </div>
+          <p class="muted">데이터가 있으면 마지막 봉까지, 없으면 있는 봉까지 실행해요. 실제 주문/자금은 없어요.</p>
+        </div>
+        <div id="dayResult" class="result"></div>
+      </section>
+
+      <section id="tab-live" class="panel" role="tabpanel" aria-labelledby="tab-live" hidden>
+        <section id="liveTopSummary" class="top-summary" aria-labelledby="liveTopTitle" hidden>
+          <div class="top-summary-head">
+            <div>
+              <p class="eyebrow">오늘 모의매매</p>
+              <h2 id="liveTopTitle">오늘의 모의매매, 한눈에 보기</h2>
+            </div>
+            <div class="top-summary-meta" id="liveTopMeta">불러오는 중이에요...</div>
+          </div>
+          <p id="liveTopText" class="top-summary-text">모의매매 결과를 불러오는 중이에요. 잠시만 기다려 주세요.</p>
+          <div id="liveTopStats" class="top-summary-stats"></div>
+          <div class="top-summary-foot">
+            <p class="tiny muted">모의매매라 실제 주문·자금은 쓰지 않아요. 숫자는 마지막 봉 가격 기준이에요.</p>
+          </div>
+        </section>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>오늘 모의매매</h2>
+              <p id="liveStatus" class="status" role="status">불러오는 중이에요...</p>
+            </div>
+            <div class="actions">
+              <label class="inline"><input type="checkbox" id="liveAuto" checked> 10초마다 갱신</label>
+              <button id="liveRefresh" class="ghost" type="button">지금 새로고침</button>
+              <button id="liveSave" class="ghost" type="button">결과 저장</button>
+            </div>
+          </div>
+          <div id="liveRule"></div>
+        </div>
+        <div class="grid two">
+          <div class="card"><h2>요약</h2><div id="liveSummary" class="live-summary"></div></div>
+          <div class="card"><h2>체결 기록</h2><div id="liveTrades" class="small-list"></div></div>
+        </div>
+        <div class="card">
+          <h2>종목별 상태</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr>
+                <th>종목</th><th>현재가</th><th>시작 대비</th><th>VWAP</th><th>흐름</th><th>거래량</th>
+                <th>RSI</th><th>맞은 조건</th><th>상태</th><th>손익</th>
+              </tr></thead>
+              <tbody id="liveTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>적용 규칙</h2>
+          <div id="liveDetail"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>연습용 앱이에요. 실제 주문·계좌·자금은 사용하지 않아요. 시세와 AI는 서버/키가 필요할 수 있어요.</p>
+      <p>앱2는 기능 명세 기준의 독립 화면이에요. 실제 주문·계좌·자금은 사용하지 않아요.</p>
+    </footer>
+  </div>
+
+  <div id="glossaryModal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="glossaryTerm">
+      <div class="modal-head">
+        <h3 id="glossaryTerm">용어</h3>
+        <button id="glossaryClose" class="ghost" type="button" aria-label="닫기">닫기</button>
+      </div>
+      <div id="glossaryBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="data.local.js?v=32"></script>
+  <script src="sample.js?v=32"></script>
+  <script src="live.local.js?v=32"></script>
+  <script src="js/rules.js?v=32"></script>
+  <script src="js/engine.main.js?v=32"></script>
+  <script src="js/engine.app1.js?v=2"></script>
+  <script src="js/learn.js?v=32"></script>
+  <script src="js/report.js?v=32"></script>
+  <script src="app1/engine.js"></script>
+  <script src="app1/rules.js"></script>
+  <script src="app1/learn.js"></script>
+  <script src="js/ai.js?v=33"></script>
+  <script src="js/app.main.js?v=50"></script>
+</body>
+</html>

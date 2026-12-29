@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맡겨도 될까? · 자동매매 봇 확인하기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>맡겨도 될까?</h1>
+  <p>규칙을 바꿔 가며 테스트하고, 이해한 다음에 맡길지 정해요. <strong>실제 주문과 실제 돈은 쓰지 않아요.</strong></p>
+  <nav role="tablist" aria-label="화면 고르기">
+    <button type="button" role="tab" id="tab-lab" aria-controls="lab" aria-selected="true">60일 테스트</button>
+    <button type="button" role="tab" id="tab-replay" aria-controls="replay" aria-selected="false" tabindex="-1">하루 돌려보기</button>
+    <button type="button" role="tab" id="tab-live" aria-controls="live" aria-selected="false" tabindex="-1">오늘 모의매매</button>
+    <button type="button" role="tab" id="tab-report" aria-controls="report" aria-selected="false" tabindex="-1">리포트</button>
+  </nav>
+</header>
+
+<main id="lab" class="split" role="tabpanel" aria-labelledby="tab-lab">
+  <form id="knobs" class="panel" aria-label="규칙 고르기">
+    <div id="knobList"></div>
+    <button class="primary" type="submit">60일 테스트하기</button>
+    <button class="plain" type="button" id="resetRule">기본 규칙으로 되돌리기</button>
+    <p class="hint" id="labSource"></p>
+  </form>
+  <div class="cards">
+    <section id="coach">
+      <h2>AI 코치에게 피드백 받기</h2>
+      <p>AI가 앞 40일의 거래 기록을 읽고 왜 잃었는지 짚은 뒤, 가설을 세워 규칙을 고쳐요. 맞는지는 앱이 AI에게 보여주지 않은 뒤 20일로 확인해요.</p>
+      <label class="field" for="wish"><span>바라는 점이 있으면 적어 주세요 (선택)</span><textarea id="wish" rows="2" maxlength="200" placeholder="예: 너무 자주 사고팔지 않았으면 좋겠어요"></textarea></label>
+      <div id="rounds"></div>
+      <div id="coachStatus" role="status"></div>
+      <button class="ai" type="button" id="askCoach">지금 규칙 피드백 받기</button>
+    </section>
+    <section id="labStart">
+      <h2>이 10종목을 60일 동안 돌려봐요</h2>
+      <p id="stockNames"></p>
+      <p>종목마다 1,000만원씩, 가상 1억원으로 계산해요. 앞 40일로 규칙을 고르고, 뒤 20일은 처음 보는 자료에서도 통하는지 확인할 때만 써요.</p>
+    </section>
+    <div id="labResult" hidden>
+      <section>
+        <h2 id="labTitle" tabindex="-1"></h2>
+        <p id="labRule"></p>
+        <div class="scroll" id="labTable"></div>
+        <p id="labVerdict"></p>
+        <button class="primary" type="button" id="applyRule">오늘 모의매매에 적용하기</button>
+      </section>
+      <section>
+        <h2>60일 동안 1억원이 어떻게 바뀌었나</h2>
+        <div id="labChart" class="chart"></div>
+      </section>
+      <section>
+        <h2>종목마다 어땠나</h2>
+        <div class="scroll" id="stockTable"></div>
+      </section>
+      <section>
+        <h2>왜 이런 결과가 나왔나</h2>
+        <ul id="facts"></ul>
+        <details><summary>AI 코치가 읽는 거래 분석표 보기</summary><div id="analysis"></div></details>
+      </section>
+      <section>
+        <h2 id="quizTitle">피드백에 나온 용어 퀴즈</h2>
+        <div id="quiz"></div>
+      </section>
+      <section>
+        <h2>내 말로 설명해 보기</h2>
+        <p>고르기만 하면 찍어서 맞힐 수 있어요. 용어 하나를 내 말로 적으면 AI가 빠진 점을 알려줘요.</p>
+        <form id="explain">
+          <label class="field" for="explainTerm"><span>용어</span><select id="explainTerm"></select></label>
+          <label class="field" for="explainText"><span>내 설명</span><textarea id="explainText" rows="2" maxlength="500"></textarea></label>
+          <button class="primary" type="submit">AI에게 봐 달라고 하기</button>
+          <div id="explainResult" role="status"></div>
+        </form>
+      </section>
+      <section>
+        <h2>한 줄 결론</h2>
+        <p id="conclusionLine" class="conclusion"></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="replay" class="split" role="tabpanel" aria-labelledby="tab-replay" hidden>
+  <form id="setup" class="panel" aria-label="실행 조건">
+    <fieldset>
+      <legend>종목</legend>
+      <div id="stocks" class="choices"></div>
+    </fieldset>
+    <label class="field" for="day"><span>날짜</span><select id="day"></select></label>
+    <div class="field"><span>쓰는 규칙</span><p id="dayRule"></p>
+      <button type="button" class="plain" id="toLab">60일 테스트에서 규칙 바꾸기</button></div>
+    <button class="primary" type="submit">하루 돌려보기</button>
+    <p class="hint" id="source"></p>
+  </form>
+
+  <div class="cards">
+    <section id="empty">
+      <h2>종목을 고르고 하루를 돌려보세요</h2>
+      <p>1,000만원을 가진 봇이 그날 언제 사고 왜 팔았는지 하나씩 보여줘요.</p>
+    </section>
+    <div id="result" hidden>
+      <section id="verdict" tabindex="-1" aria-live="polite"></section>
+      <section>
+        <h2>하루 동안 있었던 일</h2>
+        <div id="chart" class="chart"></div>
+        <ol id="timeline" class="timeline"></ol>
+        <p class="hint">점선이 그어진 말을 누르면 뜻을 볼 수 있어요.</p>
+      </section>
+      <section>
+        <h2>봇이 이날 쓴 규칙</h2>
+        <div id="dayRules" class="rules"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="live" class="stack" role="tabpanel" aria-labelledby="tab-live" hidden>
+  <section>
+    <h2 id="liveTitle">오늘 시세를 불러오고 있어요</h2>
+    <p id="liveStatus" role="status"></p>
+    <div id="liveTotal"></div>
+    <p id="liveRule"></p>
+    <div class="row"><button type="button" class="plain" id="changeRule">60일 테스트에서 규칙 바꾸기</button><button type="button" class="plain" id="baseRule" hidden>기본 규칙으로 되돌리기</button></div>
+  </section>
+  <section id="liveStocks" hidden>
+    <h2>종목별 지표</h2>
+    <div class="scroll" id="liveTable"></div>
+    <p class="hint">맞은 조건이 모두 ✓이면 봇이 사요. 최근 흐름, 거래량, RSI, 맞은 조건은 5분마다 바뀌어요.</p>
+  </section>
+  <section id="liveTrades" hidden>
+    <h2>오늘 사고판 기록</h2>
+    <ol class="timeline" id="liveList"></ol>
+  </section>
+  <section id="liveRules" hidden>
+    <h2>오늘 봇이 쓰는 규칙</h2>
+    <p>10종목에 똑같이 적용해요.</p>
+    <div id="ruleTable" class="rules"></div>
+  </section>
+</div>
+
+<div id="report" class="stack" role="tabpanel" aria-labelledby="tab-report" hidden>
+  <section>
+    <h2>60일 테스트 결과</h2>
+    <p id="testSummary"></p>
+    <div id="testTable"></div>
+  </section>
+  <section>
+    <h2>모의매매 결과</h2>
+    <p id="paperSummary"></p>
+    <div id="paperTable"></div>
+  </section>
+  <section>
+    <h2>퀴즈 기록</h2>
+    <p id="quizSummary"></p>
+    <div id="quizTable"></div>
+    <p class="hint" id="reportWhere"></p>
+  </section>
+</div>
+
+<footer>가상 매매 연습이에요. 투자 추천이 아니에요. · <a href="../work/learning.html">용어 더 공부하기</a> · <a href="v1-result.html">예전 화면</a> · <a href="../talk/roadmap.html">검증 결과와 로드맵</a></footer>
+
+<dialog id="card" aria-labelledby="cardTitle">
+  <h2 id="cardTitle"></h2>
+  <div id="cardBody"></div>
+  <form method="dialog"><button class="primary">알겠어요</button></form>
+</dialog>
+
+<script src="engine.js"></script>
+<script src="sample.js"></script>
+<!-- 토스 시세 파일이에요. 내 컴퓨터에만 있고, 없으면 연습용 가상 자료를 써요. -->
+<script src="data.local.js"></script>
+<script src="learn.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+<script src="report.js"></script>
+<script src="lab.js"></script>
+<!-- 실시간 서버가 마지막으로 남긴 오늘 시세예요. 이것도 내 컴퓨터에만 있어요. -->
+<script src="live.local.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
