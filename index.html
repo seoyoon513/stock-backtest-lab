@@ -388,8 +388,12 @@
           <span class="tab-num">5.</span>
           <span class="tab-label">결과물 링크</span>
         </button>
-        <button class="tab" type="button" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false" tabindex="-1">
+        <button class="tab" type="button" role="tab" id="tab-retro" aria-controls="panel-retro" aria-selected="false" tabindex="-1">
           <span class="tab-num">6.</span>
+          <span class="tab-label">일주일 회고</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false" tabindex="-1">
+          <span class="tab-num">7.</span>
           <span class="tab-label">매매 규칙</span>
         </button>
       </div>
@@ -709,6 +713,12 @@
           </ul>
 
         <p class="note"><strong>참고:</strong> 공개한 파일만 링크했어요.</p>
+      </section>
+
+      <section class="panel" id="panel-retro" role="tabpanel" aria-labelledby="tab-retro" tabindex="0" hidden>
+        <p>처음 계획과 결과의 차이: 그대로 들고 있는 것보다 모의 매매를 했을 때 조금이라도 수익이 날 것으로 기대했으나, 모의매매 2회 결과는 항상 수익이 나지 않았음</p>
+        <p>남은 한계: 백테스트 부족, 펙터가 다양하지 못했음</p>
+        <p>2주차에 가져갈 것: 백테스트 더 많이 진행하고 펙터 요인 다양화</p>
       </section>
 
       <section class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" tabindex="0" hidden>
